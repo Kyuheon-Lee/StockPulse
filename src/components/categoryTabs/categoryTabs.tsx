@@ -1,6 +1,6 @@
 import { useMarketStatus } from '../../hooks/useMarketStatus';
 import type { TabKey } from '../../types/tabs';
-import styles from './CategoryTabs.module.scss';
+import styles from './categoryTabs.module.scss';
 
 interface CategoryTabsProps {
     activeTab: TabKey;

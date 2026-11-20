@@ -1,9 +1,5 @@
 import { useMemo } from 'react';
-import type {
-    CompanyProfileData,
-    QuoteData,
-    StockCardQuery,
-} from '../types/interfaces';
+import type { StockCardQuery } from '../types/interfaces';
 import { useCompanyProfile } from './useCompanyProfile';
 import { useSearchQuote } from './useSearchQuote';
 
