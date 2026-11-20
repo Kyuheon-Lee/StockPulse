@@ -12,7 +12,7 @@ import {
     formatSignedPercent,
 } from '../../utils/formatters';
 import styles from './dashboard.module.scss';
-import { useSettingsStore } from '../../stores/settingsStore';
+import { useFinnhubToken } from '../../stores/settingsStore';
 
 type TradeTick = {
     price: number;
@@ -39,15 +39,17 @@ function DashboardPage() {
     const isLiked = useStockStore((state) =>
         symbol ? state.watchlist.includes(symbol) : false,
     );
-    const finnhubToken = useSettingsStore((state) => state.finnhubApiKey);
+    const finnhubToken = useFinnhubToken();
     useEffect(() => {
-        if (!symbol) {
+        if (!symbol || !finnhubToken) {
             return;
         }
 
         setTrade(null);
 
-        const ws = new WebSocket(`wss://ws.finnhub.io?token=${finnhubToken}`);
+        const ws = new WebSocket(
+            `wss://ws.finnhub.io?token=${encodeURIComponent(finnhubToken)}`,
+        );
 
         const handleOpen = () => {
             ws.send(JSON.stringify({ type: 'subscribe', symbol }));
@@ -70,14 +72,14 @@ function DashboardPage() {
         ws.addEventListener('message', handleMessage);
 
         return () => {
-            try {
+            ws.removeEventListener('open', handleOpen);
+            ws.removeEventListener('message', handleMessage);
+            if (ws.readyState === WebSocket.OPEN) {
                 ws.send(JSON.stringify({ type: 'unsubscribe', symbol }));
-            } catch {
-                // 소켓이 이미 닫힌 경우는 무시합니다.
             }
             ws.close();
         };
-    }, [symbol]);
+    }, [symbol, finnhubToken]);
 
     const price = trade?.price ?? quote?.c;
     const previousClose = quote?.pc;
