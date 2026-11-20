@@ -1,5 +1,5 @@
 import axios, { type AxiosResponse } from 'axios';
-import { useSettingsStore } from '../stores/settingsStore';
+import { getFinnhubToken } from '../stores/settingsStore';
 import type {
     CompanyNewsItem,
     CompanyProfileData,
@@ -15,8 +15,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-    const stored = useSettingsStore.getState().finnhubApiKey?.trim();
-    const token = stored || import.meta.env.VITE_FINNHUB_API_KEY;
+    const token = getFinnhubToken();
     if (token) {
         config.params = { ...(config.params ?? {}), token };
     }

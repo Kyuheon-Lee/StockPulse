@@ -3,13 +3,13 @@ import ApiKeyNotice from './components/apiKeyNotice/apiKeyNotice';
 import Header from './components/header/header';
 import type { TabKey } from './types/tabs';
 import styles from './App.module.scss';
-import { useSettingsStore } from './stores/settingsStore';
+import { useFinnhubToken } from './stores/settingsStore';
 
 function App() {
     const navigate = useNavigate();
     const location = useLocation();
     const activeTab = getActiveTab(location.pathname);
-    const token = useSettingsStore((state) => state.finnhubApiKey);
+    const token = useFinnhubToken();
     const isSettings = location.pathname === '/settings';
 
     const handleTabChange = (tab: TabKey) => {
