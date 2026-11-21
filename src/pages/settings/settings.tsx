@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSettingsStore } from '../../stores/settingsStore';
 import styles from './settings.module.scss';
 
@@ -10,6 +11,7 @@ function SettingsPage() {
     const clearFinnhubApiKey = useSettingsStore(
         (state) => state.clearFinnhubApiKey,
     );
+    const queryClient = useQueryClient();
     const [apiKey, setApiKey] = useState(() => storedKey);
     const [statusMessage, setStatusMessage] = useState('');
 
@@ -29,11 +31,14 @@ function SettingsPage() {
 
     const handleSave = () => {
         setFinnhubApiKey(apiKey);
+        // 이전 키로 받아온 데이터/에러 캐시를 버리고 새 키로 다시 조회합니다.
+        void queryClient.resetQueries();
         setStatusMessage('API 키가 저장되었습니다.');
     };
 
     const handleClear = () => {
         clearFinnhubApiKey();
+        queryClient.removeQueries();
         setApiKey('');
         setStatusMessage('API 키가 삭제되었습니다.');
     };
