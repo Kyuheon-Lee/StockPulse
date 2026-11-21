@@ -6,10 +6,14 @@ type CompanyDetailsCardProps = {
     profile?: CompanyProfileData;
 };
 
-const formatMarketCap = (value?: number) => {
-    if (value === undefined || Number.isNaN(value)) {
+// Finnhub profile2의 marketCapitalization, shareOutstanding은 백만 단위입니다.
+const MILLION = 1_000_000;
+
+const formatMarketCap = (valueInMillions?: number) => {
+    if (valueInMillions === undefined || Number.isNaN(valueInMillions)) {
         return '--';
     }
+    const value = valueInMillions * MILLION;
     if (value >= 1_000_000_000_000) {
         return `${formatNumber(value / 1_000_000_000_000)}조 달러`;
     }
@@ -53,7 +57,9 @@ function CompanyDetailsCard({ profile }: CompanyDetailsCardProps) {
                     <span>발행주식수</span>
                     <strong>
                         {profile?.shareOutstanding !== undefined
-                            ? `${formatNumber(profile.shareOutstanding, 0)}`
+                            ? Math.round(
+                                  profile.shareOutstanding * MILLION,
+                              ).toLocaleString('en-US')
                             : '--'}
                     </strong>
                 </div>
