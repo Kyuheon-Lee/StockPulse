@@ -58,6 +58,11 @@ function TradePanel({ symbol, price, position, onBuy, onSell }: TradePanelProps)
             return;
         }
 
+        if (!Number.isInteger(parsedQuantity)) {
+            setTradeError('수량은 정수(주 단위)로 입력해 주세요.');
+            return;
+        }
+
         if (side === 'sell') {
             if (!position || parsedQuantity > position.quantity) {
                 setTradeError('보유 수량보다 많은 수량을 매도할 수 없습니다.');

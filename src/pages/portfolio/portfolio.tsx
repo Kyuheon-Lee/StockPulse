@@ -23,6 +23,9 @@ function PortfolioPage() {
     const navigate = useNavigate();
     const positions = useStockStore((state) => state.positions);
     const trades = useStockStore((state) => state.trades);
+    const closedRealizedPnL = useStockStore(
+        (state) => state.closedRealizedPnL,
+    );
     const symbols = Object.keys(positions);
     const quoteQueries = useSearchQuote(symbols);
 
@@ -64,7 +67,7 @@ function PortfolioPage() {
             cost: 0,
             marketValue: 0,
             unrealized: 0,
-            realized: 0,
+            realized: closedRealizedPnL,
             hasMarketValue: false,
         },
     );

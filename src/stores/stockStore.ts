@@ -23,6 +23,8 @@ interface StockState {
     watchlist: string[]; // 티커 배열
     positions: Record<string, Position>;
     trades: Trade[];
+    /** 전량 매도로 정리된 포지션들의 누적 실현손익 */
+    closedRealizedPnL: number;
     addToWatchlist: (ticker: string) => void;
     removeFromWatchlist: (ticker: string) => void;
     toggleWatchlist: (ticker: string) => void;
@@ -54,6 +56,7 @@ export const useStockStore = create<StockState>()(
             watchlist: [],
             positions: {},
             trades: [],
+            closedRealizedPnL: 0,
             addToWatchlist: (ticker) => {
                 const normalized = normalizeSymbol(ticker);
                 set((state) =>
@@ -83,7 +86,12 @@ export const useStockStore = create<StockState>()(
             },
             buyStock: (ticker, price, quantity) => {
                 const normalized = normalizeSymbol(ticker);
-                if (!normalized || price <= 0 || quantity <= 0) {
+                if (
+                    !normalized ||
+                    price <= 0 ||
+                    quantity <= 0 ||
+                    !Number.isInteger(quantity)
+                ) {
                     return false;
                 }
 
@@ -118,7 +126,12 @@ export const useStockStore = create<StockState>()(
             },
             sellStock: (ticker, price, quantity) => {
                 const normalized = normalizeSymbol(ticker);
-                if (!normalized || price <= 0 || quantity <= 0) {
+                if (
+                    !normalized ||
+                    price <= 0 ||
+                    quantity <= 0 ||
+                    !Number.isInteger(quantity)
+                ) {
                     return false;
                 }
                 const current = get().positions[normalized];
@@ -142,13 +155,17 @@ export const useStockStore = create<StockState>()(
                         realizedPnL: existing.realizedPnL + realizedDelta,
                     };
                     const nextPositions = { ...state.positions };
+                    let closedRealizedPnL = state.closedRealizedPnL;
                     if (remainingQty > 0) {
                         nextPositions[normalized] = updated;
                     } else {
+                        // 포지션은 제거하되 실현손익은 누적해 보존합니다.
                         delete nextPositions[normalized];
+                        closedRealizedPnL += updated.realizedPnL;
                     }
                     return {
                         positions: nextPositions,
+                        closedRealizedPnL,
                         trades: [
                             createTrade('sell', normalized, price, quantity),
                             ...state.trades,
