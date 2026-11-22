@@ -70,7 +70,11 @@ function CompanyDetailsCard({ profile }: CompanyDetailsCardProps) {
                 <div className={styles.detailItem}>
                     <span>웹사이트</span>
                     {profile?.weburl ? (
-                        <a href={profile.weburl} target="_blank" rel="noreferrer">
+                        <a
+                            href={profile.weburl}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
                             {profile.weburl.replace(/^https?:\/\//, '')}
                         </a>
                     ) : (

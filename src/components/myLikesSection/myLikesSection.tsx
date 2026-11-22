@@ -30,8 +30,7 @@ function LikeCard({ card }: { card: StockCardQuery }) {
         change === undefined || changePercent === undefined
             ? '--'
             : `${formatSignedCurrency(change)} (${formatSignedPercent(changePercent)})`;
-    const changeTone =
-        change === undefined ? 'neutral' : isUp ? 'up' : 'down';
+    const changeTone = change === undefined ? 'neutral' : isUp ? 'up' : 'down';
 
     return (
         <StockPriceCard

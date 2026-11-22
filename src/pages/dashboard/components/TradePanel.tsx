@@ -23,7 +23,13 @@ const parseInputNumber = (value: string) => {
     return Number.isFinite(parsed) ? parsed : undefined;
 };
 
-function TradePanel({ symbol, price, position, onBuy, onSell }: TradePanelProps) {
+function TradePanel({
+    symbol,
+    price,
+    position,
+    onBuy,
+    onSell,
+}: TradePanelProps) {
     const [tradePriceInput, setTradePriceInput] = useState('');
     const [tradeQuantityInput, setTradeQuantityInput] = useState('');
     const [tradeError, setTradeError] = useState('');
@@ -53,7 +59,12 @@ function TradePanel({ symbol, price, position, onBuy, onSell }: TradePanelProps)
         const parsedPrice = parseInputNumber(tradePriceInput);
         const parsedQuantity = parseInputNumber(tradeQuantityInput);
 
-        if (!parsedPrice || parsedPrice <= 0 || !parsedQuantity || parsedQuantity <= 0) {
+        if (
+            !parsedPrice ||
+            parsedPrice <= 0 ||
+            !parsedQuantity ||
+            parsedQuantity <= 0
+        ) {
             setTradeError('가격과 수량을 올바르게 입력해 주세요.');
             return;
         }

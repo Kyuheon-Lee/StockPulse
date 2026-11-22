@@ -23,9 +23,7 @@ function PortfolioPage() {
     const navigate = useNavigate();
     const positions = useStockStore((state) => state.positions);
     const trades = useStockStore((state) => state.trades);
-    const closedRealizedPnL = useStockStore(
-        (state) => state.closedRealizedPnL,
-    );
+    const closedRealizedPnL = useStockStore((state) => state.closedRealizedPnL);
     const symbols = Object.keys(positions);
     const quoteQueries = useSearchQuote(symbols);
 
@@ -218,7 +216,9 @@ function PortfolioPage() {
                     <div className={styles.history}>
                         <h3>최근 거래</h3>
                         {trades.length === 0 ? (
-                            <div className={styles.emptyState}>아직 거래가 없어요.</div>
+                            <div className={styles.emptyState}>
+                                아직 거래가 없어요.
+                            </div>
                         ) : (
                             <div className={styles.historyList}>
                                 {trades.slice(0, 6).map((trade) => (
@@ -237,7 +237,10 @@ function PortfolioPage() {
                                         <div>
                                             <span>
                                                 {formatCurrency(trade.price)} x{' '}
-                                                {formatNumber(trade.quantity, 0)}
+                                                {formatNumber(
+                                                    trade.quantity,
+                                                    0,
+                                                )}
                                             </span>
                                             <em>
                                                 {new Date(

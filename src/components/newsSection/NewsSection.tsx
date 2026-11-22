@@ -22,9 +22,7 @@ function NewsSection({ title, description, query }: NewsSectionProps) {
                 )}
             </div>
             {query.isError ? (
-                <div className={styles.state}>
-                    뉴스를 불러오지 못했습니다.
-                </div>
+                <div className={styles.state}>뉴스를 불러오지 못했습니다.</div>
             ) : query.isLoading ? (
                 <div className={styles.state}>뉴스 불러오는 중...</div>
             ) : items.length === 0 ? (

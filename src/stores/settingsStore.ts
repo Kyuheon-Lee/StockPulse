@@ -11,8 +11,7 @@ export const useSettingsStore = create<SettingsState>()(
     persist(
         (set) => ({
             finnhubApiKey: '',
-            setFinnhubApiKey: (key) =>
-                set({ finnhubApiKey: key.trim() }),
+            setFinnhubApiKey: (key) => set({ finnhubApiKey: key.trim() }),
             clearFinnhubApiKey: () => set({ finnhubApiKey: '' }),
         }),
         { name: 'stock-pulse-settings' },

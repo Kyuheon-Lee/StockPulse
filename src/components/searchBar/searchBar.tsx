@@ -66,7 +66,9 @@ function SearchBar({ placeholder = '검색' }: SearchBarProps) {
             {submittedQuery && (
                 <div className={styles.results}>
                     {symbolQuery.isFetching ? (
-                        <div className={styles.resultsState}>불러오는 중...</div>
+                        <div className={styles.resultsState}>
+                            불러오는 중...
+                        </div>
                     ) : symbolQuery.isError ? (
                         <div className={styles.resultsState}>
                             검색 중 오류가 발생했습니다.

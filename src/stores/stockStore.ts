@@ -78,9 +78,7 @@ export const useStockStore = create<StockState>()(
                 const hasTicker = get().watchlist.includes(normalized);
                 set((state) => ({
                     watchlist: hasTicker
-                        ? state.watchlist.filter(
-                              (item) => item !== normalized,
-                          )
+                        ? state.watchlist.filter((item) => item !== normalized)
                         : [...state.watchlist, normalized],
                 }));
             },

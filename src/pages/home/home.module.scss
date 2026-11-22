@@ -7,7 +7,11 @@
 }
 
 .hero {
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.18), rgba(13, 17, 23, 0.6));
+    background: linear-gradient(
+        135deg,
+        rgba(0, 102, 255, 0.18),
+        rgba(13, 17, 23, 0.6)
+    );
     border: 1px solid $border-color;
     border-radius: $radius-lg;
     padding: 24px 28px;
@@ -125,7 +129,11 @@
     height: 78px;
     border-radius: 12px;
     border: 1px solid $border-color;
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(48, 54, 61, 0.6));
+    background: linear-gradient(
+        135deg,
+        rgba(0, 102, 255, 0.2),
+        rgba(48, 54, 61, 0.6)
+    );
 }
 
 .cardBody h4 {
@@ -214,7 +222,11 @@
     font-size: 13px;
     text-align: center;
     padding: 16px;
-    background: radial-gradient(circle at top, rgba(0, 102, 255, 0.15), rgba(13, 17, 23, 0.5));
+    background: radial-gradient(
+        circle at top,
+        rgba(0, 102, 255, 0.15),
+        rgba(13, 17, 23, 0.5)
+    );
 }
 
 .liveStreamActions {
