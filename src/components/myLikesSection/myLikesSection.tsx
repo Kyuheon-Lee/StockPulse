@@ -1,11 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import type { StockCardQuery } from '../../types/interfaces';
 import { useStockStore } from '../../stores/stockStore';
-import {
-    formatCurrency,
-    formatSignedCurrency,
-    formatSignedPercent,
-} from '../../utils/formatters';
+import { formatCurrency, getChangeDisplay } from '../../utils/formatters';
+import { getDashboardPath } from '../../utils/routes';
 import StockPriceCard from '../stockPriceCard/stockPriceCard';
 import styles from './myLikesSection.module.scss';
 
@@ -14,23 +11,12 @@ interface MyLikesSectionProps {
 }
 
 function LikeCard({ card }: { card: StockCardQuery }) {
-    const price = card.quote?.c;
-    const change = card.quote?.d;
-    const changePercent = card.quote?.dp;
-    const isUp = change !== undefined && change >= 0;
     const toggleWatchlist = useStockStore((state) => state.toggleWatchlist);
     const isLiked = useStockStore((state) =>
         state.watchlist.includes(card.symbol),
     );
     const navigate = useNavigate();
-    const handleCardClick = () => {
-        navigate(`/dashboard?symbol=${encodeURIComponent(card.symbol)}`);
-    };
-    const changeLabel =
-        change === undefined || changePercent === undefined
-            ? '--'
-            : `${formatSignedCurrency(change)} (${formatSignedPercent(changePercent)})`;
-    const changeTone = change === undefined ? 'neutral' : isUp ? 'up' : 'down';
+    const change = getChangeDisplay(card.quote?.d, card.quote?.dp);
 
     return (
         <StockPriceCard
@@ -43,13 +29,15 @@ function LikeCard({ card }: { card: StockCardQuery }) {
                 height: 44,
             }}
             priceLabel={
-                card.isLoading ? '불러오는 중...' : formatCurrency(price)
+                card.isLoading
+                    ? '불러오는 중...'
+                    : formatCurrency(card.quote?.c)
             }
-            changeLabel={card.isLoading ? '불러오는 중...' : changeLabel}
-            changeTone={changeTone}
+            changeLabel={card.isLoading ? '불러오는 중...' : change.label}
+            changeTone={change.tone}
             isLiked={isLiked}
             onToggleLike={() => toggleWatchlist(card.symbol)}
-            onClick={handleCardClick}
+            onClick={() => navigate(getDashboardPath(card.symbol))}
             variant="compact"
         />
     );

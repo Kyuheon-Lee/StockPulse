@@ -1,0 +1,10 @@
+@use '../../styles/variables' as *;
+
+.state {
+    padding: 16px;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.04);
+    color: $text-secondary;
+    text-align: center;
+    font-size: 14px;
+}

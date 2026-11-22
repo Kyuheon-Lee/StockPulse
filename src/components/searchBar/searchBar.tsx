@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSearchSymbol } from '../../hooks/useSearchSymbol';
 import { useStockStore } from '../../stores/stockStore';
+import { getDashboardPath } from '../../utils/routes';
+import AsyncState from '../asyncState/asyncState';
+import LikeButton from '../likeButton/likeButton';
 import styles from './searchBar.module.scss';
 
 interface SearchBarProps {
@@ -40,7 +43,7 @@ function SearchBar({ placeholder = '검색' }: SearchBarProps) {
 
     const handleSelect = (symbol: string) => {
         closeResults();
-        navigate(`/dashboard?symbol=${encodeURIComponent(symbol)}`);
+        navigate(getDashboardPath(symbol));
     };
 
     return (
@@ -65,19 +68,15 @@ function SearchBar({ placeholder = '검색' }: SearchBarProps) {
             )}
             {submittedQuery && (
                 <div className={styles.results}>
-                    {symbolQuery.isFetching ? (
-                        <div className={styles.resultsState}>
-                            불러오는 중...
-                        </div>
-                    ) : symbolQuery.isError ? (
-                        <div className={styles.resultsState}>
-                            검색 중 오류가 발생했습니다.
-                        </div>
-                    ) : results.length === 0 ? (
-                        <div className={styles.resultsState}>
-                            검색 결과가 없습니다.
-                        </div>
-                    ) : (
+                    <AsyncState
+                        isLoading={symbolQuery.isFetching}
+                        isError={symbolQuery.isError}
+                        isEmpty={results.length === 0}
+                        loadingText="불러오는 중..."
+                        errorText="검색 중 오류가 발생했습니다."
+                        emptyText="검색 결과가 없습니다."
+                        className={styles.resultsState}
+                    >
                         <ul className={styles.resultsList}>
                             {results.map((item) => {
                                 const symbol = item.symbol.toUpperCase();
@@ -108,36 +107,18 @@ function SearchBar({ placeholder = '검색' }: SearchBarProps) {
                                                 {item.description}
                                             </span>
                                         </button>
-                                        <button
-                                            type="button"
-                                            className={`${styles.likeButton} ${isLiked ? styles.likeActive : ''}`}
-                                            onClick={(event) => {
-                                                event.stopPropagation();
-                                                toggleWatchlist(item.symbol);
-                                            }}
-                                            aria-pressed={isLiked}
-                                            aria-label={
-                                                isLiked
-                                                    ? '관심에서 제거'
-                                                    : '관심에 추가'
+                                        <LikeButton
+                                            isLiked={isLiked}
+                                            onToggle={() =>
+                                                toggleWatchlist(item.symbol)
                                             }
-                                        >
-                                            <span className={styles.likeText}>
-                                                {isLiked ? '관심 중' : '관심'}
-                                            </span>
-                                            <svg
-                                                className={styles.likeIcon}
-                                                viewBox="0 0 24 24"
-                                                aria-hidden="true"
-                                            >
-                                                <path d="M12 20.25c-.3 0-.6-.11-.83-.34l-6.3-6.14a4.75 4.75 0 0 1 6.72-6.72L12 7.43l.41-.38a4.75 4.75 0 0 1 6.72 6.72l-6.3 6.14c-.23.23-.53.34-.83.34z" />
-                                            </svg>
-                                        </button>
+                                            showText
+                                        />
                                     </li>
                                 );
                             })}
                         </ul>
-                    )}
+                    </AsyncState>
                 </div>
             )}
         </div>
