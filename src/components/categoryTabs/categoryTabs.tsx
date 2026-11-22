@@ -1,34 +1,25 @@
+import { NavLink } from 'react-router-dom';
+import { TABS } from '../../constants/tabs';
 import { useMarketStatus } from '../../hooks/useMarketStatus';
-import type { TabKey } from '../../types/tabs';
 import styles from './categoryTabs.module.scss';
 
-interface CategoryTabsProps {
-    activeTab: TabKey;
-    onTabChange: (tab: TabKey) => void;
-}
-
-const tabs: { key: TabKey; label: string }[] = [
-    { key: 'home', label: '홈' },
-    { key: 'watchlist', label: '관심' },
-    { key: 'portfolio', label: '나의 주식' },
-    { key: 'dashboard', label: '대시보드' },
-    { key: 'settings', label: '설정' },
-];
-
-function CategoryTabs({ activeTab, onTabChange }: CategoryTabsProps) {
+function CategoryTabs() {
     const marketStatus = useMarketStatus();
     const marketStatusBadge = getMarketStatusBadge(marketStatus);
 
     return (
         <nav className={styles.tabs}>
-            {tabs.map((tab) => (
-                <button
+            {TABS.map((tab) => (
+                <NavLink
                     key={tab.key}
-                    className={`${styles.tab} ${activeTab === tab.key ? styles.active : ''}`}
-                    onClick={() => onTabChange(tab.key)}
+                    to={tab.path}
+                    end={tab.path === '/'}
+                    className={({ isActive }) =>
+                        `${styles.tab} ${isActive ? styles.active : ''}`
+                    }
                 >
                     {tab.label}
-                </button>
+                </NavLink>
             ))}
             <div className={styles.marketStatus}>
                 <div

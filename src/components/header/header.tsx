@@ -1,15 +1,12 @@
-import type { TabKey } from '../../types/tabs';
+import { useMatch } from 'react-router-dom';
 import logo from '../../assets/logo.jpg';
 import CategoryTabs from '../categoryTabs/categoryTabs';
 import SearchBar from '../searchBar/searchBar';
 import styles from './header.module.scss';
 
-interface HeaderProps {
-    activeTab: TabKey;
-    onTabChange: (tab: TabKey) => void;
-}
+function Header() {
+    const isSettings = useMatch('/settings') !== null;
 
-function Header({ activeTab, onTabChange }: HeaderProps) {
     return (
         <header className={styles.header}>
             <div className={styles.headerContent}>
@@ -22,8 +19,8 @@ function Header({ activeTab, onTabChange }: HeaderProps) {
                     />
                     <h1>StockPulse</h1>
                 </div>
-                <CategoryTabs activeTab={activeTab} onTabChange={onTabChange} />
-                {activeTab !== 'settings' && (
+                <CategoryTabs />
+                {!isSettings && (
                     <div className={styles.searchBarWrapper}>
                         <SearchBar placeholder="티커 또는 종목명 검색" />
                     </div>
