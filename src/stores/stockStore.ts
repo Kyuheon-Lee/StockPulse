@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 
 type TradeSide = 'buy' | 'sell';
 
-type Trade = {
+export type Trade = {
     id: string;
     symbol: string;
     side: TradeSide;
