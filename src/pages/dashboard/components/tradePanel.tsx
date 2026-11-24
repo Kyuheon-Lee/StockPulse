@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Position } from '../../../stores/stockStore';
 import {
     formatCurrency,
     formatNumber,
     formatSignedCurrency,
 } from '../../../utils/formatters';
-import styles from '../dashboard.module.scss';
+import styles from './tradePanel.module.scss';
 
 type TradePanelProps = {
     symbol: string;
@@ -33,11 +33,6 @@ function TradePanel({
     const [tradePriceInput, setTradePriceInput] = useState('');
     const [tradeQuantityInput, setTradeQuantityInput] = useState('');
     const [tradeError, setTradeError] = useState('');
-
-    useEffect(() => {
-        setTradeError('');
-        setTradeQuantityInput('');
-    }, [symbol]);
 
     const positionPnL = useMemo(() => {
         if (!position || price === undefined) {

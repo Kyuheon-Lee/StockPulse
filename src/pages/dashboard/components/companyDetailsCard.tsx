@@ -1,6 +1,6 @@
 import type { CompanyProfileData } from '../../../types/interfaces';
 import { formatCurrency, formatNumber } from '../../../utils/formatters';
-import styles from '../dashboard.module.scss';
+import styles from './companyDetailsCard.module.scss';
 
 type CompanyDetailsCardProps = {
     profile?: CompanyProfileData;
@@ -28,7 +28,7 @@ const formatMarketCap = (valueInMillions?: number) => {
 
 function CompanyDetailsCard({ profile }: CompanyDetailsCardProps) {
     return (
-        <aside className={styles.rightColumn}>
+        <aside className={styles.card}>
             <h3>기업 정보</h3>
             <div className={styles.detailsGrid}>
                 <div className={styles.detailItem}>

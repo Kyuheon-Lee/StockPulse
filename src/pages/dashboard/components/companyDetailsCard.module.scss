@@ -1,0 +1,47 @@
+@use '../../../styles/variables' as *;
+
+.card {
+    background: $bg-secondary;
+    border-radius: $radius-lg;
+    padding: 24px;
+    box-shadow: $shadow-card;
+}
+
+.card h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.detailsGrid {
+    display: grid;
+    gap: 14px;
+}
+
+.detailItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detailItem span {
+    color: $text-secondary;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.detailItem strong,
+.detailItem a {
+    color: $text-primary;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.detailItem a {
+    text-decoration: none;
+}
+
+.detailItem a:hover {
+    color: $blue-light;
+}

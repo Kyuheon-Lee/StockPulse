@@ -1,4 +1,6 @@
 import type { ImgHTMLAttributes, KeyboardEvent } from 'react';
+import type { ChangeTone } from '../../utils/formatters';
+import LikeButton from '../likeButton/likeButton';
 import styles from './stockPriceCard.module.scss';
 
 type LiveStatus = {
@@ -9,8 +11,6 @@ type LiveStatus = {
 
 type Variant = 'dashboard' | 'compact';
 
-type ChangeTone = 'up' | 'down' | 'neutral';
-
 type StockPriceCardProps = {
     symbol: string;
     logoUrl?: string;
@@ -20,7 +20,7 @@ type StockPriceCardProps = {
     changeLabel: string;
     changeTone: ChangeTone;
     isLiked: boolean;
-    likeText?: string;
+    showLikeText?: boolean;
     onToggleLike: () => void;
     onClick?: () => void;
     liveStatus?: LiveStatus;
@@ -35,7 +35,7 @@ function StockPriceCard({
     changeLabel,
     changeTone,
     isLiked,
-    likeText,
+    showLikeText = false,
     onToggleLike,
     onClick,
     liveStatus,
@@ -73,27 +73,13 @@ function StockPriceCard({
             role={onClick ? 'button' : undefined}
             tabIndex={onClick ? 0 : undefined}
         >
-            <button
-                type="button"
-                className={`${styles.likeButton} ${isLiked ? styles.likeActive : ''}`}
-                onClick={(event) => {
-                    event.stopPropagation();
-                    onToggleLike();
-                }}
-                aria-pressed={isLiked}
-                aria-label={isLiked ? '관심에서 제거' : '관심에 추가'}
-            >
-                {likeText ? (
-                    <span className={styles.likeText}>{likeText}</span>
-                ) : null}
-                <svg
-                    className={styles.likeIcon}
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
-                    <path d="M12 20.25c-.3 0-.6-.11-.83-.34l-6.3-6.14a4.75 4.75 0 0 1 6.72-6.72L12 7.43l.41-.38a4.75 4.75 0 0 1 6.72 6.72l-6.3 6.14c-.23.23-.53.34-.83.34z" />
-                </svg>
-            </button>
+            <LikeButton
+                isLiked={isLiked}
+                onToggle={onToggleLike}
+                showText={showLikeText}
+                size={variant === 'dashboard' ? 'md' : 'icon'}
+                className={styles.likeSlot}
+            />
             {logoUrl && (
                 <img
                     className={styles.logo}

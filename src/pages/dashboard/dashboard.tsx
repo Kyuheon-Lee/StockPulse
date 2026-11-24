@@ -1,31 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import CompanyDetailsCard from './components/CompanyDetailsCard';
-import TradePanel from './components/TradePanel';
+import CompanyDetailsCard from './components/companyDetailsCard';
+import TradePanel from './components/tradePanel';
 import StockPriceCard from '../../components/stockPriceCard/stockPriceCard';
 import { useCompanyProfile } from '../../hooks/useCompanyProfile';
+import { useRealtimeTrade } from '../../hooks/useRealtimeTrade';
 import { useSearchQuote } from '../../hooks/useSearchQuote';
-import { useStockStore } from '../../stores/stockStore';
-import {
-    formatCurrency,
-    formatSignedCurrency,
-    formatSignedPercent,
-} from '../../utils/formatters';
-import styles from './dashboard.module.scss';
 import { useFinnhubToken } from '../../stores/settingsStore';
-
-type TradeTick = {
-    price: number;
-    time: number;
-};
+import { useStockStore } from '../../stores/stockStore';
+import { formatCurrency, getChangeDisplay } from '../../utils/formatters';
+import styles from './dashboard.module.scss';
 
 function DashboardPage() {
     const [searchParams] = useSearchParams();
-    const symbol = useMemo(
-        () => (searchParams.get('symbol') ?? '').toUpperCase(),
-        [searchParams],
-    );
-    const [trade, setTrade] = useState<TradeTick | null>(null);
+    const symbol = (searchParams.get('symbol') ?? '').toUpperCase();
+    const finnhubToken = useFinnhubToken();
+    const trade = useRealtimeTrade(symbol, finnhubToken);
     const quoteQuery = useSearchQuote(symbol ? [symbol] : []);
     const profileQuery = useCompanyProfile(symbol ? [symbol] : []);
     const quote = quoteQuery[0]?.data;
@@ -39,47 +28,6 @@ function DashboardPage() {
     const isLiked = useStockStore((state) =>
         symbol ? state.watchlist.includes(symbol) : false,
     );
-    const finnhubToken = useFinnhubToken();
-    useEffect(() => {
-        if (!symbol || !finnhubToken) {
-            return;
-        }
-
-        setTrade(null);
-
-        const ws = new WebSocket(
-            `wss://ws.finnhub.io?token=${encodeURIComponent(finnhubToken)}`,
-        );
-
-        const handleOpen = () => {
-            ws.send(JSON.stringify({ type: 'subscribe', symbol }));
-        };
-
-        const handleMessage = (event: MessageEvent) => {
-            try {
-                const payload = JSON.parse(event.data);
-                if (payload.type !== 'trade' || !payload.data?.length) {
-                    return;
-                }
-                const latest = payload.data[payload.data.length - 1];
-                setTrade({ price: latest.p, time: latest.t });
-            } catch {
-                // 잘못된 메시지는 무시합니다.
-            }
-        };
-
-        ws.addEventListener('open', handleOpen);
-        ws.addEventListener('message', handleMessage);
-
-        return () => {
-            ws.removeEventListener('open', handleOpen);
-            ws.removeEventListener('message', handleMessage);
-            if (ws.readyState === WebSocket.OPEN) {
-                ws.send(JSON.stringify({ type: 'unsubscribe', symbol }));
-            }
-            ws.close();
-        };
-    }, [symbol, finnhubToken]);
 
     const price = trade?.price ?? quote?.c;
     const previousClose = quote?.pc;
@@ -93,12 +41,7 @@ function DashboardPage() {
         previousClose !== 0
             ? (change / previousClose) * 100
             : quote?.dp;
-    const changeTone =
-        change === undefined ? 'neutral' : change >= 0 ? 'up' : 'down';
-    const changeLabel =
-        change === undefined || changePercent === undefined
-            ? '--'
-            : `${formatSignedCurrency(change)} (${formatSignedPercent(changePercent)})`;
+    const changeDisplay = getChangeDisplay(change, changePercent);
 
     if (!symbol) {
         return (
@@ -117,10 +60,10 @@ function DashboardPage() {
                     logoUrl={profile?.logo}
                     companyName={profile?.name ?? '불러오는 중...'}
                     priceLabel={formatCurrency(price)}
-                    changeTone={changeTone}
-                    changeLabel={changeLabel}
+                    changeTone={changeDisplay.tone}
+                    changeLabel={changeDisplay.label}
                     isLiked={isLiked}
-                    likeText={isLiked ? '관심 중' : '관심'}
+                    showLikeText
                     onToggleLike={() => toggleWatchlist(symbol)}
                     liveStatus={{
                         isLive: Boolean(trade),
@@ -129,7 +72,9 @@ function DashboardPage() {
                     }}
                     variant="dashboard"
                 />
+                {/* 종목이 바뀌면 key로 입력값/에러 상태를 초기화합니다. */}
                 <TradePanel
+                    key={symbol}
                     symbol={symbol}
                     price={price}
                     position={position}
