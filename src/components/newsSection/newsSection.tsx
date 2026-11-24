@@ -1,14 +1,28 @@
-import { useMarketNews } from '../../hooks/useMarketNews';
-import styles from '../../pages/home/home.module.scss';
+import type { MarketNewsItem } from '../../types/interfaces';
+import AsyncState from '../asyncState/asyncState';
+import Badge from '../badge/badge';
+import styles from './newsSection.module.scss';
+
+const MAX_ITEMS = 6;
 
 type NewsSectionProps = {
     title: string;
     description: string;
-    query: ReturnType<typeof useMarketNews>;
+    items?: MarketNewsItem[];
+    isLoading: boolean;
+    isError: boolean;
+    isFetching: boolean;
 };
 
-function NewsSection({ title, description, query }: NewsSectionProps) {
-    const items = query.data?.slice(0, 6) ?? [];
+function NewsSection({
+    title,
+    description,
+    items: allItems,
+    isLoading,
+    isError,
+    isFetching,
+}: NewsSectionProps) {
+    const items = allItems?.slice(0, MAX_ITEMS) ?? [];
 
     return (
         <section className={styles.newsSection}>
@@ -17,17 +31,16 @@ function NewsSection({ title, description, query }: NewsSectionProps) {
                     <h3>{title}</h3>
                     <p>{description}</p>
                 </div>
-                {query.isFetching && (
-                    <span className={styles.badge}>새로고침 중</span>
-                )}
+                {isFetching && <Badge>새로고침 중</Badge>}
             </div>
-            {query.isError ? (
-                <div className={styles.state}>뉴스를 불러오지 못했습니다.</div>
-            ) : query.isLoading ? (
-                <div className={styles.state}>뉴스 불러오는 중...</div>
-            ) : items.length === 0 ? (
-                <div className={styles.state}>표시할 뉴스가 없습니다.</div>
-            ) : (
+            <AsyncState
+                isLoading={isLoading}
+                isError={isError}
+                isEmpty={items.length === 0}
+                loadingText="뉴스 불러오는 중..."
+                errorText="뉴스를 불러오지 못했습니다."
+                emptyText="표시할 뉴스가 없습니다."
+            >
                 <div className={styles.cards}>
                     {items.map((item) => (
                         <a
@@ -57,7 +70,7 @@ function NewsSection({ title, description, query }: NewsSectionProps) {
                         </a>
                     ))}
                 </div>
-            )}
+            </AsyncState>
         </section>
     );
 }

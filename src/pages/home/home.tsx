@@ -1,7 +1,10 @@
+import AsyncState from '../../components/asyncState/asyncState';
+import Badge from '../../components/badge/badge';
+import NewsSection from '../../components/newsSection/newsSection';
 import { useCompanyNews } from '../../hooks/useCompanyNews';
 import { useMarketNews } from '../../hooks/useMarketNews';
 import { useStockStore } from '../../stores/stockStore';
-import NewsSection from '../../components/newsSection/NewsSection';
+import LiveStreamCard from './components/liveStreamCard';
 import styles from './home.module.scss';
 
 function HomePage() {
@@ -23,12 +26,18 @@ function HomePage() {
                     <NewsSection
                         title="종합"
                         description="시장 전반의 헤드라인과 매크로 업데이트."
-                        query={generalNews}
+                        items={generalNews.data}
+                        isLoading={generalNews.isLoading}
+                        isError={generalNews.isError}
+                        isFetching={generalNews.isFetching}
                     />
                     <NewsSection
                         title="인수합병 동향"
                         description="인수합병 헤드라인과 거래 소식."
-                        query={mergerNews}
+                        items={mergerNews.data}
+                        isLoading={mergerNews.isLoading}
+                        isError={mergerNews.isError}
+                        isFetching={mergerNews.isFetching}
                     />
                 </div>
                 <aside className={styles.companyNews}>
@@ -37,23 +46,20 @@ function HomePage() {
                             <h3>관심 기업 뉴스</h3>
                             <p>관심 목록의 최신 헤드라인을 모았습니다.</p>
                         </div>
-                        {companyNews.isLoading && (
-                            <span className={styles.badge}>업데이트 중</span>
-                        )}
+                        {companyNews.isLoading && <Badge>업데이트 중</Badge>}
                     </div>
-                    {watchlist.length === 0 ? (
-                        <div className={styles.state}>
-                            관심 종목을 추가하면 최신 헤드라인을 볼 수 있어요.
-                        </div>
-                    ) : companyNews.isError ? (
-                        <div className={styles.state}>
-                            기업 뉴스를 불러오지 못했습니다.
-                        </div>
-                    ) : companyNews.items.length === 0 ? (
-                        <div className={styles.state}>
-                            관심 목록의 최근 뉴스가 없습니다.
-                        </div>
-                    ) : (
+                    <AsyncState
+                        isLoading={false}
+                        isError={companyNews.isError}
+                        isEmpty={companyNews.items.length === 0}
+                        loadingText=""
+                        errorText="기업 뉴스를 불러오지 못했습니다."
+                        emptyText={
+                            watchlist.length === 0
+                                ? '관심 종목을 추가하면 최신 헤드라인을 볼 수 있어요.'
+                                : '관심 목록의 최근 뉴스가 없습니다.'
+                        }
+                    >
                         <div className={styles.companyNewsList}>
                             {companyNews.items.map((item) => (
                                 <a
@@ -77,7 +83,7 @@ function HomePage() {
                                 </a>
                             ))}
                         </div>
-                    )}
+                    </AsyncState>
                 </aside>
             </div>
         </section>
@@ -85,40 +91,3 @@ function HomePage() {
 }
 
 export default HomePage;
-
-function LiveStreamCard() {
-    const FUTURES_NOW_CHANNEL_ID = 'UC_JJ_NhRqPKcIOj5Ko3W_3w';
-    const FUTURES_NOW_CHANNEL_URL = 'https://www.youtube.com/@futuresnow';
-    const FUTURES_NOW_LIVE_EMBED_BASE =
-        'https://www.youtube.com/embed/live_stream';
-    const embedUrl = `${FUTURES_NOW_LIVE_EMBED_BASE}?channel=${FUTURES_NOW_CHANNEL_ID}&autoplay=1&mute=1&playsinline=1`;
-    return (
-        <section className={styles.liveStream}>
-            <div className={styles.liveStreamHeader}>
-                <div>
-                    <h3> 오선의 미국 증시 라이브 </h3>
-                    <p>채널이 라이브가 되면 자동 재생됩니다.</p>
-                </div>
-            </div>
-            <div className={styles.liveStreamPlayer}>
-                <iframe
-                    title="오선 라이브 스트림"
-                    src={embedUrl}
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                />
-            </div>
-            <div className={styles.liveStreamActions}>
-                <a
-                    className={styles.liveStreamButton}
-                    href={FUTURES_NOW_CHANNEL_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                >
-                    채널 열기
-                </a>
-            </div>
-        </section>
-    );
-}
