@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import type { StockCardQuery } from '../../types/interfaces';
+import type { StockCardQuery } from '../../hooks/useStockCards';
 import { useStockStore } from '../../stores/stockStore';
 import { formatCurrency, getChangeDisplay } from '../../utils/formatters';
 import { getDashboardPath } from '../../utils/routes';

@@ -1,4 +1,4 @@
-import type { Position } from '../../stores/stockStore';
+import type { Position } from '../../types/portfolio';
 
 export type HoldingRow = {
     symbol: string;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Position } from '../../../stores/stockStore';
+import type { Position } from '../../../types/portfolio';
 import {
     formatCurrency,
     formatNumber,

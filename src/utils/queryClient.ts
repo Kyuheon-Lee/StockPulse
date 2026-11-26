@@ -1,0 +1,28 @@
+import { QueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
+
+const MAX_RETRIES = 2;
+
+/**
+ * 4xx 응답(잘못된 키 401/403, 요청 한도 초과 429 등)은 재시도해도 결과가 같고
+ * Finnhub 무료 플랜의 분당 호출 한도만 소모하므로 재시도하지 않습니다.
+ */
+const shouldRetry = (failureCount: number, error: unknown) => {
+    if (isAxiosError(error)) {
+        const status = error.response?.status;
+        if (status !== undefined && status >= 400 && status < 500) {
+            return false;
+        }
+    }
+    return failureCount < MAX_RETRIES;
+};
+
+export const createQueryClient = () =>
+    new QueryClient({
+        defaultOptions: {
+            queries: {
+                retry: shouldRetry,
+                staleTime: 30 * 1000,
+            },
+        },
+    });

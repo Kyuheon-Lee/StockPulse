@@ -1,4 +1,4 @@
-import type { MarketNewsItem } from '../../types/interfaces';
+import type { NewsItem } from '../../types/finnhub';
 import AsyncState from '../asyncState/asyncState';
 import Badge from '../badge/badge';
 import styles from './newsSection.module.scss';
@@ -8,7 +8,7 @@ const MAX_ITEMS = 6;
 type NewsSectionProps = {
     title: string;
     description: string;
-    items?: MarketNewsItem[];
+    items?: NewsItem[];
     isLoading: boolean;
     isError: boolean;
     isFetching: boolean;

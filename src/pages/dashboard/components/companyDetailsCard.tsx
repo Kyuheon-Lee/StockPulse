@@ -1,4 +1,4 @@
-import type { CompanyProfileData } from '../../../types/interfaces';
+import type { CompanyProfileData } from '../../../types/finnhub';
 import { formatCurrency, formatNumber } from '../../../utils/formatters';
 import styles from './companyDetailsCard.module.scss';
 

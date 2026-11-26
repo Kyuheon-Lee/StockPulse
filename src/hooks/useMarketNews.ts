@@ -1,14 +1,13 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { getMarketNews } from '../utils/api';
-import type { MarketNewsItem } from '../types/interfaces';
+import { getMarketNews, type MarketNewsCategory } from '../utils/api';
+import { queryKeys } from '../utils/queryKeys';
+import type { NewsItem } from '../types/finnhub';
 
-type MarketNewsQuery = UseQueryResult<MarketNewsItem[], Error>;
+type MarketNewsQuery = UseQueryResult<NewsItem[], Error>;
 
-export const useMarketNews = (
-    category: 'general' | 'merger',
-): MarketNewsQuery =>
+export const useMarketNews = (category: MarketNewsCategory): MarketNewsQuery =>
     useQuery({
-        queryKey: ['market-news', category],
+        queryKey: queryKeys.marketNews(category),
         queryFn: async () => {
             const response = await getMarketNews(category);
             return response.data;

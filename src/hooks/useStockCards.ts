@@ -1,13 +1,21 @@
 import { useMemo } from 'react';
-import type { StockCardQuery } from '../types/interfaces';
+import type { CompanyProfileData, QuoteData } from '../types/finnhub';
 import { useCompanyProfile } from './useCompanyProfile';
 import { useSearchQuote } from './useSearchQuote';
+import { useUniqueSymbols } from './useUniqueSymbols';
+
+/** 관심 카드 한 장에 필요한 시세 + 프로필 조합 */
+export type StockCardQuery = {
+    symbol: string;
+    quote?: QuoteData;
+    profile?: CompanyProfileData;
+    isLoading: boolean;
+    isError: boolean;
+    error: Error | null;
+};
 
 export const useStockCards = (symbols: string[]): StockCardQuery[] => {
-    const uniqueSymbols = useMemo(
-        () => Array.from(new Set(symbols)).filter(Boolean),
-        [symbols],
-    );
+    const uniqueSymbols = useUniqueSymbols(symbols);
     const quoteQueries = useSearchQuote(uniqueSymbols);
     const profileQueries = useCompanyProfile(uniqueSymbols);
 

@@ -1,13 +1,12 @@
 import axios, { type AxiosResponse } from 'axios';
 import { getFinnhubToken } from '../stores/settingsStore';
 import type {
-    CompanyNewsItem,
     CompanyProfileData,
-    MarketNewsItem,
+    NewsItem,
     MarketStatusData,
     QuoteData,
     SymbolData,
-} from '../types/interfaces';
+} from '../types/finnhub';
 
 const api = axios.create({
     baseURL: 'https://finnhub.io/api/v1',
@@ -38,14 +37,16 @@ export const searchSymbol = (
 ): Promise<AxiosResponse<SymbolData>> =>
     api.get('/search', { params: { q: query, exchange: 'US' } });
 
+export type MarketNewsCategory = 'general' | 'merger';
+
 export const getMarketNews = (
-    category: 'general' | 'merger',
-): Promise<AxiosResponse<MarketNewsItem[]>> =>
+    category: MarketNewsCategory,
+): Promise<AxiosResponse<NewsItem[]>> =>
     api.get('/news', { params: { category } });
 
 export const getCompanyNews = (
     symbol: string,
     from: string,
     to: string,
-): Promise<AxiosResponse<CompanyNewsItem[]>> =>
+): Promise<AxiosResponse<NewsItem[]>> =>
     api.get('/company-news', { params: { symbol, from, to } });

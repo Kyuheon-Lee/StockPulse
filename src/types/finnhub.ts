@@ -1,3 +1,5 @@
+/** Finnhub REST API 응답 타입 */
+
 export interface QuoteData {
     c: number;
     d: number;
@@ -43,7 +45,8 @@ export interface SymbolData {
     }[];
 }
 
-export interface MarketNewsItem {
+/** /news, /company-news 공통 응답 아이템 */
+export interface NewsItem {
     category: string;
     datetime: number;
     headline: string;
@@ -53,25 +56,4 @@ export interface MarketNewsItem {
     source: string;
     summary: string;
     url: string;
-}
-
-export interface CompanyNewsItem {
-    category: string;
-    datetime: number;
-    headline: string;
-    id: number;
-    image: string;
-    related: string;
-    source: string;
-    summary: string;
-    url: string;
-}
-
-export interface StockCardQuery {
-    symbol: string;
-    quote?: QuoteData;
-    profile?: CompanyProfileData;
-    isLoading: boolean;
-    isError: boolean;
-    error: Error | null;
 }

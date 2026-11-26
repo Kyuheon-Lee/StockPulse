@@ -1,4 +1,4 @@
-import type { Trade } from '../../../stores/stockStore';
+import type { Trade } from '../../../types/portfolio';
 import { formatCurrency, formatNumber } from '../../../utils/formatters';
 import styles from './tradeHistory.module.scss';
 
