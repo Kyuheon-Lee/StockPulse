@@ -1,7 +1,15 @@
-import { useEffect, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSettingsStore } from '../../stores/settingsStore';
+import { validateFinnhubKey } from '../../utils/api';
 import styles from './settings.module.scss';
+
+type Status = {
+    tone: 'success' | 'warning' | 'error';
+    message: string;
+};
+
+const STATUS_HIDE_DELAY = 3000;
 
 function SettingsPage() {
     const storedKey = useSettingsStore((state) => state.finnhubApiKey);
@@ -12,35 +20,67 @@ function SettingsPage() {
         (state) => state.clearFinnhubApiKey,
     );
     const queryClient = useQueryClient();
-    const [apiKey, setApiKey] = useState(() => storedKey);
-    const [statusMessage, setStatusMessage] = useState('');
+    const [apiKey, setApiKey] = useState(storedKey);
+    const [isKeyVisible, setIsKeyVisible] = useState(false);
+    const [status, setStatus] = useState<Status | null>(null);
 
+    // 성공 메시지만 잠시 후 자동으로 숨깁니다. (경고/에러는 사용자가 확인하도록 유지)
     useEffect(() => {
-        setApiKey(storedKey);
-    }, [storedKey]);
-
-    useEffect(() => {
-        if (!statusMessage) {
+        if (status?.tone !== 'success') {
             return undefined;
         }
-        const timeoutId = window.setTimeout(() => {
-            setStatusMessage('');
-        }, 3000);
+        const timeoutId = window.setTimeout(
+            () => setStatus(null),
+            STATUS_HIDE_DELAY,
+        );
         return () => window.clearTimeout(timeoutId);
-    }, [statusMessage]);
+    }, [status]);
 
-    const handleSave = () => {
-        setFinnhubApiKey(apiKey);
+    const saveKey = (key: string) => {
+        setFinnhubApiKey(key);
         // 이전 키로 받아온 데이터/에러 캐시를 버리고 새 키로 다시 조회합니다.
         void queryClient.resetQueries();
-        setStatusMessage('API 키가 저장되었습니다.');
+    };
+
+    const validation = useMutation({
+        mutationFn: validateFinnhubKey,
+        onSuccess: (result, key) => {
+            if (result === 'invalid') {
+                setStatus({
+                    tone: 'error',
+                    message:
+                        '유효하지 않은 API 키입니다. 키를 다시 확인해 주세요.',
+                });
+                return;
+            }
+            saveKey(key);
+            setStatus(
+                result === 'valid'
+                    ? { tone: 'success', message: 'API 키가 저장되었습니다.' }
+                    : {
+                          tone: 'warning',
+                          message:
+                              '키를 확인하지 못했지만 저장했습니다. 데이터가 보이지 않으면 키를 다시 확인해 주세요.',
+                      },
+            );
+        },
+    });
+
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const trimmed = apiKey.trim();
+        if (!trimmed) {
+            setStatus({ tone: 'error', message: 'API 키를 입력해 주세요.' });
+            return;
+        }
+        validation.mutate(trimmed);
     };
 
     const handleClear = () => {
         clearFinnhubApiKey();
         queryClient.removeQueries();
         setApiKey('');
-        setStatusMessage('API 키가 삭제되었습니다.');
+        setStatus({ tone: 'success', message: 'API 키가 삭제되었습니다.' });
     };
 
     return (
@@ -50,7 +90,7 @@ function SettingsPage() {
                 <p>개인 Finnhub API 키를 설정해 데이터를 불러올 수 있어요.</p>
             </div>
 
-            <div className={styles.card}>
+            <form className={styles.card} onSubmit={handleSubmit}>
                 <h3>Finnhub API 키</h3>
                 <p>
                     아직 키가 없다면{' '}
@@ -64,32 +104,50 @@ function SettingsPage() {
                 </p>
                 <label className={styles.field}>
                     <span>API 키</span>
-                    <input
-                        type="text"
-                        value={apiKey}
-                        placeholder="여기에 API 키를 붙여 넣으세요"
-                        onChange={(event) => {
-                            setApiKey(event.target.value);
-                            setStatusMessage('');
-                        }}
-                    />
+                    <div className={styles.inputRow}>
+                        <input
+                            type={isKeyVisible ? 'text' : 'password'}
+                            value={apiKey}
+                            placeholder="여기에 API 키를 붙여 넣으세요"
+                            autoComplete="off"
+                            spellCheck={false}
+                            onChange={(event) => {
+                                setApiKey(event.target.value);
+                                setStatus(null);
+                            }}
+                        />
+                        <button
+                            type="button"
+                            className={styles.toggle}
+                            onClick={() => setIsKeyVisible((prev) => !prev)}
+                            aria-pressed={isKeyVisible}
+                        >
+                            {isKeyVisible ? '숨기기' : '보기'}
+                        </button>
+                    </div>
                 </label>
                 <div className={styles.actions}>
-                    <button type="button" onClick={handleSave}>
-                        저장
+                    <button type="submit" disabled={validation.isPending}>
+                        {validation.isPending ? '확인 중...' : '저장'}
                     </button>
                     <button
                         type="button"
                         className={styles.ghost}
                         onClick={handleClear}
+                        disabled={validation.isPending}
                     >
                         삭제
                     </button>
                 </div>
-                {statusMessage && (
-                    <div className={styles.savedNotice}>{statusMessage}</div>
+                {status && (
+                    <div
+                        className={`${styles.status} ${styles[status.tone]}`}
+                        role={status.tone === 'error' ? 'alert' : 'status'}
+                    >
+                        {status.message}
+                    </div>
                 )}
-            </div>
+            </form>
         </section>
     );
 }

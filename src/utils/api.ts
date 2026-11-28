@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from 'axios';
+import axios, { isAxiosError, type AxiosResponse } from 'axios';
 import { getFinnhubToken } from '../stores/settingsStore';
 import type {
     CompanyProfileData,
@@ -8,8 +8,10 @@ import type {
     SymbolData,
 } from '../types/finnhub';
 
+const BASE_URL = 'https://finnhub.io/api/v1';
+
 const api = axios.create({
-    baseURL: 'https://finnhub.io/api/v1',
+    baseURL: BASE_URL,
     params: {},
 });
 
@@ -50,3 +52,24 @@ export const getCompanyNews = (
     to: string,
 ): Promise<AxiosResponse<NewsItem[]>> =>
     api.get('/company-news', { params: { symbol, from, to } });
+
+export type KeyValidationResult = 'valid' | 'invalid' | 'unknown';
+
+/**
+ * 입력한 키로 시세를 한 번 조회해 유효성을 확인합니다.
+ * 저장된 키를 주입하는 인터셉터를 피하려고 별도 요청을 사용합니다.
+ * 401/403이면 잘못된 키, 그 외 실패(네트워크, 429 등)는 판단 불가로 봅니다.
+ */
+export const validateFinnhubKey = async (
+    token: string,
+): Promise<KeyValidationResult> => {
+    try {
+        await axios.get(`${BASE_URL}/quote`, {
+            params: { symbol: 'AAPL', token },
+        });
+        return 'valid';
+    } catch (error) {
+        const status = isAxiosError(error) ? error.response?.status : undefined;
+        return status === 401 || status === 403 ? 'invalid' : 'unknown';
+    }
+};

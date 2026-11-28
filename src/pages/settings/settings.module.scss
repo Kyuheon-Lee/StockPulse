@@ -54,10 +54,32 @@
     }
 
     input {
+        flex: 1;
+        min-width: 0;
         border-radius: $radius-md;
         border: 1px solid $border-color;
         background: $bg-primary;
         padding: 10px 12px;
+        color: $text-primary;
+    }
+}
+
+.inputRow {
+    display: flex;
+    gap: 8px;
+}
+
+.toggle {
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    background: transparent;
+    color: $text-secondary;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
         color: $text-primary;
     }
 }
@@ -74,15 +96,32 @@
         padding: 8px 14px;
         font-weight: 600;
         cursor: pointer;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
     }
 }
 
-.ghost {
+// .actions button보다 우선하도록 선택자를 맞춥니다.
+.actions .ghost {
     background: transparent;
     border-color: $border-color;
 }
 
-.savedNotice {
-    color: $green-up;
+.status {
     font-size: 13px;
+}
+
+.success {
+    color: $green-up;
+}
+
+.warning {
+    color: $blue-light;
+}
+
+.error {
+    color: $red-down;
 }
