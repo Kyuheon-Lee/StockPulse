@@ -9,8 +9,8 @@
 .hero {
     background: linear-gradient(
         135deg,
-        rgba(0, 102, 255, 0.18),
-        rgba(13, 17, 23, 0.6)
+        rgba($primary-blue, 0.18),
+        rgba($bg-primary, 0.6)
     );
     border: 1px solid $border-color;
     border-radius: $radius-lg;

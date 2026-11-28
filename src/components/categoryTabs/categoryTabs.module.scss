@@ -71,7 +71,7 @@
         height: 6px;
         border-radius: 50%;
         background: $text-muted;
-        box-shadow: 0 0 8px rgba(72, 79, 88, 0.5);
+        box-shadow: 0 0 8px rgba($text-muted, 0.5);
     }
 }
 
@@ -82,7 +82,7 @@
 
     &::before {
         background: $text-muted;
-        box-shadow: 0 0 8px rgba(72, 79, 88, 0.5);
+        box-shadow: 0 0 8px rgba($text-muted, 0.5);
     }
 }
 
@@ -93,7 +93,7 @@
 
     &::before {
         background: $blue-light;
-        box-shadow: 0 0 10px rgba(51, 136, 255, 0.6);
+        box-shadow: 0 0 10px rgba($blue-light, 0.6);
     }
 }
 
@@ -104,7 +104,7 @@
 
     &::before {
         background: $green-up;
-        box-shadow: 0 0 10px rgba(0, 200, 83, 0.6);
+        box-shadow: 0 0 10px rgba($green-up, 0.6);
     }
 }
 

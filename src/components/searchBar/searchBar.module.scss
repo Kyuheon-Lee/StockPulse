@@ -45,7 +45,7 @@
 
     &:hover {
         background: $blue-light;
-        box-shadow: 0 6px 14px rgba(0, 102, 255, 0.3);
+        box-shadow: 0 6px 14px rgba($primary-blue, 0.3);
         transform: translateY(-1px);
     }
 

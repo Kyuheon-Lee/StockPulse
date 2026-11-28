@@ -71,8 +71,8 @@
     border: 1px solid $border-color;
     background: linear-gradient(
         135deg,
-        rgba(0, 102, 255, 0.2),
-        rgba(48, 54, 61, 0.6)
+        rgba($primary-blue, 0.2),
+        rgba($border-color, 0.6)
     );
 }
 
