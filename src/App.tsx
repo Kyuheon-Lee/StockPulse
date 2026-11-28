@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet, useMatch } from 'react-router-dom';
 import ApiKeyNotice from './components/apiKeyNotice/apiKeyNotice';
 import Header from './components/header/header';
@@ -14,7 +15,15 @@ function App() {
 
             <main className={styles.mainContent}>
                 {token || isSettings ? (
-                    <Outlet />
+                    <Suspense
+                        fallback={
+                            <div className={styles.pageLoading}>
+                                페이지 불러오는 중...
+                            </div>
+                        }
+                    >
+                        <Outlet />
+                    </Suspense>
                 ) : (
                     <ApiKeyNotice variant="standalone" />
                 )}

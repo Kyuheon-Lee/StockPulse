@@ -1,17 +1,20 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './styles/global.scss';
 import App from './App.tsx';
 import RouteError from './components/routeError/routeError';
-import DashboardPage from './pages/dashboard/dashboard';
-import HomePage from './pages/home/home';
-import NotFoundPage from './pages/notFound/notFound';
-import PortfolioPage from './pages/portfolio/portfolio';
-import SettingsPage from './pages/settings/settings';
-import WatchlistPage from './pages/watchlist/watchlist';
 import { createQueryClient } from './utils/queryClient';
+
+// 페이지별로 청크를 나눠 첫 화면에 필요한 코드만 내려받습니다.
+// (로딩 중 표시는 App의 Suspense가 담당)
+const HomePage = lazy(() => import('./pages/home/home'));
+const WatchlistPage = lazy(() => import('./pages/watchlist/watchlist'));
+const PortfolioPage = lazy(() => import('./pages/portfolio/portfolio'));
+const DashboardPage = lazy(() => import('./pages/dashboard/dashboard'));
+const SettingsPage = lazy(() => import('./pages/settings/settings'));
+const NotFoundPage = lazy(() => import('./pages/notFound/notFound'));
 
 const queryClient = createQueryClient();
 const router = createBrowserRouter([
