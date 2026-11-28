@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
     formatCurrency,
+    formatNumber,
     formatSignedCurrency,
     formatSignedPercent,
     getChangeDisplay,
 } from './formatters';
+
+describe('formatNumber', () => {
+    it('천 단위 구분자와 소수 자릿수를 적용한다', () => {
+        expect(formatNumber(1234567.891)).toBe('1,234,567.89');
+        expect(formatNumber(15000, 0)).toBe('15,000');
+        expect(formatNumber(undefined)).toBe('--');
+    });
+});
 
 describe('formatCurrency', () => {
     it('USD 통화 형식으로 변환한다', () => {

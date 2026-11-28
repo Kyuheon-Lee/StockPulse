@@ -2,7 +2,10 @@ export const formatNumber = (value?: number, decimals = 2) => {
     if (value === undefined || Number.isNaN(value)) {
         return '--';
     }
-    return value.toFixed(decimals);
+    return value.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+    });
 };
 
 export const formatCurrency = (value?: number, decimals = 2) => {

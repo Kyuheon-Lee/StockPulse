@@ -57,9 +57,10 @@ function CompanyDetailsCard({ profile }: CompanyDetailsCardProps) {
                     <span>발행주식수</span>
                     <strong>
                         {profile?.shareOutstanding !== undefined
-                            ? Math.round(
+                            ? formatNumber(
                                   profile.shareOutstanding * MILLION,
-                              ).toLocaleString('en-US')
+                                  0,
+                              )
                             : '--'}
                     </strong>
                 </div>
