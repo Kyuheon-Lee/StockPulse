@@ -19,8 +19,10 @@
     - Finnhub WebSocket 실시간 체결 데이터 구독
     - 매수/매도 시뮬레이션과 평균단가/평가손익 계산
     - 기업 상세 정보(거래소, 산업, 국가 등)
+- 검색
+    - 입력 중 자동완성(debounce), ↑/↓/Enter/Esc 키보드 탐색
 - 설정
-    - Finnhub API 키 등록/삭제
+    - Finnhub API 키 등록/삭제, 저장 전 키 유효성 확인
     - 키는 브라우저 저장소에 영속 저장
 
 ## 주식 매수 & 나의 주식 예시
@@ -60,6 +62,7 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 - Zustand + persist
 - Axios
 - Sass (SCSS 모듈)
+- Vitest (단위 테스트)
 
 ## 구현 상세
 
@@ -68,13 +71,15 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 - `src/utils/api.ts`
     - Axios 인스턴스 생성
     - 요청 인터셉터에서 API 키를 주입
-    - 키는 `settingsStore`에 저장된 값
+    - 키는 `settingsStore`에 저장된 값 (없으면 `VITE_FINNHUB_API_KEY`)
 
 ### 데이터 패칭
 
 - React Query 기반 훅
     - `useSearchQuote`, `useCompanyProfile`, `useMarketNews`, `useCompanyNews`, `useMarketStatus`, `useSearchSymbol`
 - 캐시/재조회 정책은 각 훅에 명시
+- `src/utils/queryClient.ts`: 전역 기본 옵션 (4xx 응답은 재시도하지 않음)
+- `src/utils/queryKeys.ts`: 쿼리 키 팩토리
 
 ### 상태 관리
 
@@ -85,7 +90,7 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 
 ### 실시간 시세
 
-- 대시보드에서 Finnhub WebSocket 구독
+- `useRealtimeTrade` 훅으로 Finnhub WebSocket 구독
     - 종목 변경 시 구독/해제 처리
     - 최신 체결값을 즉시 반영
 
@@ -97,7 +102,8 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 
 ### 타입 통합
 
-- 외부 API 응답 타입은 `src/types/interfaces.ts`에서 통합 관리
+- Finnhub API 응답 타입: `src/types/finnhub.ts`
+- 거래/포지션 타입: `src/types/portfolio.ts`
 
 ## Finnhub API 키 설정
 
@@ -105,11 +111,22 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 2. 앱의 설정 페이지에서 키 입력 후 저장
 3. 저장된 키는 브라우저 로컬 저장소에 유지
 
+> `.env`의 `VITE_FINNHUB_API_KEY`로도 기본 키를 지정할 수 있지만, 빌드 시 번들에 그대로 포함되므로 공개 배포에는 사용하지 마세요.
+
 ## 실행 방법
 
 ```bash
 npm install
 npm run dev
+```
+
+## 품질 관리
+
+```bash
+npm run lint          # ESLint
+npm test              # Vitest 단위 테스트
+npm run format        # Prettier 포맷 적용
+npm run format:check  # Prettier 포맷 검사
 ```
 
 ## 빌드/배포
@@ -125,18 +142,13 @@ npm run preview
 
 ```text
 src/
-  components/
-    apiKeyNotice/
-    categoryTabs/
-    header/
-    myLikesSection/
-    newsSection/
-    searchBar/
-    stockPriceCard/
-  hooks/
+  components/        # 공통 컴포넌트 (likeButton, asyncState, searchBar 등)
+  constants/         # 탭 정의
+  hooks/             # React Query 훅, useRealtimeTrade 등
   pages/
     dashboard/
     home/
+    notFound/
     portfolio/
     settings/
     watchlist/
@@ -145,7 +157,13 @@ src/
     stockStore.ts
   styles/
   types/
-    interfaces.ts
+    finnhub.ts
+    portfolio.ts
   utils/
     api.ts
+    formatters.ts
+    positionMath.ts
+    queryClient.ts
+    queryKeys.ts
+    routes.ts
 ```
