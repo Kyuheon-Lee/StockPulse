@@ -42,9 +42,10 @@
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
-.row:focus-visible {
+.symbolLink:focus-visible {
     outline: 2px solid rgba($primary-blue, 0.6);
-    outline-offset: 2px;
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
 .row strong {
