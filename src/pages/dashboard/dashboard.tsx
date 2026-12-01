@@ -14,10 +14,16 @@ function DashboardPage() {
     const [searchParams] = useSearchParams();
     const symbol = (searchParams.get('symbol') ?? '').toUpperCase();
     const finnhubToken = useFinnhubToken();
-    const trade = useRealtimeTrade(symbol, finnhubToken);
+    const isDemoMode = finnhubToken === '';
     const quoteQuery = useSearchQuote(symbol ? [symbol] : []);
     const profileQuery = useCompanyProfile(symbol ? [symbol] : []);
     const quote = quoteQuery[0]?.data;
+    // 데모 모드에서만 기준가를 넘깁니다. (실시간 모드에서 시세 갱신으로 재구독되지 않도록)
+    const trade = useRealtimeTrade(
+        symbol,
+        finnhubToken,
+        isDemoMode ? quote?.c : undefined,
+    );
     const profile = profileQuery[0]?.data;
     const toggleWatchlist = useStockStore((state) => state.toggleWatchlist);
     const buyStock = useStockStore((state) => state.buyStock);
@@ -67,7 +73,7 @@ function DashboardPage() {
                     onToggleLike={() => toggleWatchlist(symbol)}
                     liveStatus={{
                         isLive: Boolean(trade),
-                        liveLabel: '실시간',
+                        liveLabel: isDemoMode ? '실시간 (데모)' : '실시간',
                         idleLabel: '실시간 시세 대기 중',
                     }}
                     variant="dashboard"

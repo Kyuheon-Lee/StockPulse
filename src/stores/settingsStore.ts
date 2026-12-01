@@ -27,3 +27,6 @@ export const getFinnhubToken = (): string =>
 
 export const useFinnhubToken = (): string =>
     resolveFinnhubToken(useSettingsStore((state) => state.finnhubApiKey));
+
+/** API 키가 없으면 샘플 데이터로 동작하는 데모 모드입니다. */
+export const useIsDemoMode = (): boolean => useFinnhubToken() === '';

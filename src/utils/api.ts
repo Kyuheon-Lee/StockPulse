@@ -1,4 +1,8 @@
-import axios, { isAxiosError, type AxiosResponse } from 'axios';
+import axios, {
+    isAxiosError,
+    type AxiosAdapter,
+    type AxiosResponse,
+} from 'axios';
 import { getFinnhubToken } from '../stores/settingsStore';
 import type {
     CompanyProfileData,
@@ -15,10 +19,19 @@ const api = axios.create({
     params: {},
 });
 
+// 데모 adapter는 키가 없을 때만 필요하므로 별도 청크로 지연 로딩합니다.
+const demoAdapter: AxiosAdapter = async (config) => {
+    const { handleDemoRequest } = await import('../demo/demoAdapter');
+    return handleDemoRequest(config);
+};
+
 api.interceptors.request.use((config) => {
     const token = getFinnhubToken();
     if (token) {
         config.params = { ...(config.params ?? {}), token };
+    } else {
+        // 키가 없으면 실제 요청 대신 샘플 데이터를 돌려줍니다. (데모 모드)
+        config.adapter = demoAdapter;
     }
     return config;
 });

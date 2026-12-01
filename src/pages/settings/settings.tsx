@@ -78,16 +78,23 @@ function SettingsPage() {
 
     const handleClear = () => {
         clearFinnhubApiKey();
-        queryClient.removeQueries();
+        // 실제 데이터 캐시를 버리고 데모 데이터로 다시 조회합니다.
+        void queryClient.resetQueries();
         setApiKey('');
-        setStatus({ tone: 'success', message: 'API 키가 삭제되었습니다.' });
+        setStatus({
+            tone: 'success',
+            message: 'API 키가 삭제되었습니다. 데모 모드로 전환됩니다.',
+        });
     };
 
     return (
         <section className={styles.settings}>
             <div className={styles.header}>
                 <h2>설정</h2>
-                <p>개인 Finnhub API 키를 설정해 데이터를 불러올 수 있어요.</p>
+                <p>
+                    개인 Finnhub API 키를 설정하면 실제 시세를 불러와요. 키가
+                    없으면 샘플 데이터로 동작하는 데모 모드로 실행됩니다.
+                </p>
             </div>
 
             <form className={styles.card} onSubmit={handleSubmit}>
