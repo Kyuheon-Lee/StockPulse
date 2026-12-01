@@ -100,7 +100,9 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 - API 키가 없으면 `src/utils/api.ts`의 요청 인터셉터가 axios adapter를 `src/demo/demoAdapter.ts`로 교체
     - 실제 API와 같은 경로/응답 형태로 샘플 데이터를 반환하므로 훅과 컴포넌트는 모드를 신경 쓰지 않음
     - 데모 코드는 별도 청크로 지연 로딩되어 실제 모드 번들에는 포함되지 않음
-- 샘플 종목: AAPL, MSFT, NVDA, TSLA, AMZN, GOOGL, META, NFLX (그 외 심볼은 심볼 기반 고정 값 생성)
+- 샘플 종목: Nasdaq-100 구성 종목 101개 (2026-10-22 기준, [출처](https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies))
+    - 회사명·업종(ICB)은 실제 값, 가격·발행주식수·등락률은 티커 기반 샘플 값
+    - 목록에 없는 심볼도 심볼 기반 고정 값으로 동작
 - 가격·뉴스는 화면 구성을 보여주기 위한 예시이며 실제 데이터가 아님
 
 ### 타입 통합

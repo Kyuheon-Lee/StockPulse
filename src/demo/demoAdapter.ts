@@ -10,46 +10,23 @@ import type {
     QuoteData,
     SymbolData,
 } from '../types/finnhub';
-import { buildProfile, buildQuote, DEMO_COMPANIES } from './demoData';
+import {
+    buildProfile,
+    buildQuote,
+    DEMO_COMPANIES,
+    findDemoCompany,
+    hashSymbol,
+} from './demoData';
 
 const RESPONSE_DELAY_MS = 150;
 const NEWS_LINK = 'https://finnhub.io/';
 const HOUR = 60 * 60;
 
-const findCompany = (symbol: string) =>
-    DEMO_COMPANIES.find((company) => company.symbol === symbol.toUpperCase());
-
-/** 샘플에 없는 종목(관심 목록에 남아 있던 종목 등)도 화면이 깨지지 않도록 심볼로부터 고정된 값을 만듭니다. */
-const hashSymbol = (symbol: string) =>
-    [...symbol].reduce(
-        (acc, char) => (acc * 31 + char.charCodeAt(0)) % 9973,
-        7,
-    );
-
-const syntheticCompany = (symbol: string) => {
-    const hash = hashSymbol(symbol);
-    return {
-        symbol,
-        name: `${symbol} (데모)`,
-        industry: '-',
-        ipo: '-',
-        weburl: '',
-        sharesInMillions: 500 + (hash % 5000),
-        previousClose: 20 + (hash % 500),
-        changePercent: ((hash % 600) - 300) / 100,
-    };
-};
-
-const getCompany = (symbol: string) =>
-    findCompany(symbol) ?? syntheticCompany(symbol.toUpperCase());
-
-export const getDemoQuote = (symbol: string): QuoteData => {
-    const company = getCompany(symbol);
-    return buildQuote(company.previousClose, company.changePercent);
-};
+export const getDemoQuote = (symbol: string): QuoteData =>
+    buildQuote(findDemoCompany(symbol));
 
 export const getDemoProfile = (symbol: string): CompanyProfileData =>
-    buildProfile(getCompany(symbol));
+    buildProfile(findDemoCompany(symbol));
 
 export const searchDemoSymbols = (query: string): SymbolData => {
     const keyword = query.trim().toLowerCase();
@@ -118,7 +95,7 @@ export const getDemoMarketNews = (category: string): NewsItem[] =>
         : createNews(6, (n) => `[데모] 시장 종합 샘플 헤드라인 ${n}`, 1000);
 
 export const getDemoCompanyNews = (symbol: string): NewsItem[] => {
-    const company = getCompany(symbol);
+    const company = findDemoCompany(symbol);
     return createNews(
         2,
         (n) => `[데모] ${company.name} 샘플 헤드라인 ${n}`,

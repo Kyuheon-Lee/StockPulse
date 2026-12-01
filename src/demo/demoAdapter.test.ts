@@ -7,9 +7,26 @@ import {
     handleDemoRequest,
     searchDemoSymbols,
 } from './demoAdapter';
+import { DEMO_COMPANIES } from './demoData';
 
 const request = (url: string, params: Record<string, string>) =>
     handleDemoRequest({ url, params } as InternalAxiosRequestConfig);
+
+describe('데모 종목 구성', () => {
+    it('Nasdaq-100 101개 증권을 중복 없이 포함한다', () => {
+        const symbols = DEMO_COMPANIES.map((company) => company.symbol);
+        expect(symbols).toHaveLength(101);
+        expect(new Set(symbols).size).toBe(101);
+    });
+
+    it('모든 종목이 유효한 시세를 가진다', () => {
+        for (const { symbol } of DEMO_COMPANIES) {
+            const quote = getDemoQuote(symbol);
+            expect(quote.c).toBeGreaterThan(0);
+            expect(quote.c).toBeCloseTo(quote.pc + quote.d, 2);
+        }
+    });
+});
 
 describe('데모 시세/프로필', () => {
     it('샘플 종목은 등락 값이 기준가와 일관된다', () => {
