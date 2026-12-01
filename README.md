@@ -1,6 +1,6 @@
 # StockPulse
 
-미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, 사용자가 자신의 API 키를 설정해 데이터를 조회하도록 설계되어 있습니다.
+미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, **API 키가 없어도 샘플 데이터로 모든 기능을 체험할 수 있는 데모 모드**로 바로 실행됩니다. 실제 시세는 본인의 Finnhub 키를 설정하면 조회됩니다.
 
 <img width="1192" height="867" alt="Screenshot 2026-01-11 at 6 31 56 PM" src="https://github.com/user-attachments/assets/3a64ad32-2e52-48ca-b00a-00ab64401a58" />
 ## 주요 기능
@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
     - 기업 상세 정보
 - 설정
     - Finnhub API 키 입력 후 저장
-    - 키가 없으면 주요 페이지는 안내 UI만 표시
+    - 키가 없으면 데모 모드로 동작 (상단 배너 표시)
 
 ## 기술 스택
 
@@ -93,32 +93,44 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 - `useRealtimeTrade` 훅으로 Finnhub WebSocket 구독
     - 종목 변경 시 구독/해제 처리
     - 최신 체결값을 즉시 반영
+    - 데모 모드에서는 기준가 주변으로 움직이는 가짜 체결가를 2초마다 생성
 
-### API 키 가드
+### 데모 모드
 
-- `src/App.tsx`
-    - API 키가 없으면 기본 화면 대신 `ApiKeyNotice`만 렌더링
-    - `/settings`는 항상 접근 가능
+- API 키가 없으면 `src/utils/api.ts`의 요청 인터셉터가 axios adapter를 `src/demo/demoAdapter.ts`로 교체
+    - 실제 API와 같은 경로/응답 형태로 샘플 데이터를 반환하므로 훅과 컴포넌트는 모드를 신경 쓰지 않음
+    - 데모 코드는 별도 청크로 지연 로딩되어 실제 모드 번들에는 포함되지 않음
+- 샘플 종목: AAPL, MSFT, NVDA, TSLA, AMZN, GOOGL, META, NFLX (그 외 심볼은 심볼 기반 고정 값 생성)
+- 가격·뉴스는 화면 구성을 보여주기 위한 예시이며 실제 데이터가 아님
 
 ### 타입 통합
 
 - Finnhub API 응답 타입: `src/types/finnhub.ts`
 - 거래/포지션 타입: `src/types/portfolio.ts`
 
-## Finnhub API 키 설정
-
-1. `https://finnhub.io/register`에서 API 키 발급
-2. 앱의 설정 페이지에서 키 입력 후 저장
-3. 저장된 키는 브라우저 로컬 저장소에 유지
-
-> `.env`의 `VITE_FINNHUB_API_KEY`로도 기본 키를 지정할 수 있지만, 빌드 시 번들에 그대로 포함되므로 공개 배포에는 사용하지 마세요.
-
 ## 실행 방법
+
+### 바로 실행 (데모 모드)
+
+API 키 없이 샘플 데이터로 모든 화면을 확인할 수 있습니다.
 
 ```bash
 npm install
 npm run dev
 ```
+
+### 실제 데이터로 실행
+
+1. `https://finnhub.io/register`에서 무료 API 키 발급
+2. 아래 두 방법 중 하나로 키 설정
+    - **환경변수**: `.env.example`을 `.env.local`로 복사한 뒤 키 입력 (`.env.local`은 커밋되지 않음)
+        ```bash
+        cp .env.example .env.local
+        ```
+    - **앱 설정 화면**: 키를 입력하고 저장 (브라우저 로컬 저장소에 보관)
+3. 설정 화면에 저장한 키가 환경변수보다 우선합니다.
+
+> `VITE_` 환경변수는 빌드 결과물에 그대로 포함됩니다. 로컬 실행에는 문제없지만, 빌드해서 공개 배포할 때는 키를 넣지 마세요.
 
 ## 품질 관리
 
@@ -144,6 +156,7 @@ npm run preview
 src/
   components/        # 공통 컴포넌트 (likeButton, asyncState, searchBar 등)
   constants/         # 탭 정의
+  demo/              # 데모 모드 샘플 데이터, axios adapter, 가짜 체결가
   hooks/             # React Query 훅, useRealtimeTrade 등
   pages/
     dashboard/
