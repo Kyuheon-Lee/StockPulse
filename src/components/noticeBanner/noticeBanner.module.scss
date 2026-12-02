@@ -15,11 +15,14 @@
         margin: 0;
     }
 
-    a {
-        color: $accent;
+    code {
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgba($accent, 0.12);
+        color: $ink;
+        font-family: $font-display;
+        font-size: 13px;
         font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 2px;
     }
 }
 
@@ -31,6 +34,18 @@
     color: $surface;
     font-size: 12px;
     font-weight: 700;
+}
+
+.error {
+    background: rgba($down, 0.07);
+
+    .label {
+        background: $down;
+    }
+
+    code {
+        background: rgba($down, 0.1);
+    }
 }
 
 @media (max-width: 600px) {

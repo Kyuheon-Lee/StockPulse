@@ -1,6 +1,6 @@
 # StockPulse
 
-미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, **API 키가 없어도 샘플 데이터로 모든 기능을 체험할 수 있는 데모 모드**로 바로 실행됩니다. 실제 시세는 본인의 Finnhub 키를 설정하면 조회됩니다.
+미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, **API 키가 없어도 샘플 데이터로 모든 기능을 체험할 수 있는 데모 모드**로 바로 실행됩니다. 실제 시세는 `.env.local`에 본인의 Finnhub 키를 넣으면 조회됩니다.
 
 <img width="1192" height="867" alt="Screenshot 2026-01-11 at 6 31 56 PM" src="https://github.com/user-attachments/assets/3a64ad32-2e52-48ca-b00a-00ab64401a58" />
 ## 주요 기능
@@ -21,9 +21,9 @@
     - 기업 상세 정보(거래소, 산업, 국가 등)
 - 검색
     - 입력 중 자동완성(debounce), ↑/↓/Enter/Esc 키보드 탐색
-- 설정
-    - Finnhub API 키 등록/삭제, 저장 전 키 유효성 확인
-    - 키는 브라우저 저장소에 영속 저장
+- API 키 설정
+    - `.env.local`의 `VITE_FINNHUB_API_KEY`로 설정 (키가 없으면 데모 모드)
+    - 키가 거부되면(401/403) 상단에 오류 배너 표시
 
 ## 주식 매수 & 나의 주식 예시
 https://github.com/user-attachments/assets/b11fa09d-9bc7-47c0-8014-aedda3fe2854
@@ -49,9 +49,8 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
     - 실시간 가격 변화와 변동률
     - 매수/매도 시뮬레이션
     - 기업 상세 정보
-- 설정
-    - Finnhub API 키 입력 후 저장
-    - 키가 없으면 데모 모드로 동작 (상단 배너 표시)
+- 공통
+    - 키가 없으면 데모 모드 배너, 키가 잘못되면 오류 배너 표시
 
 ## 기술 스택
 
@@ -71,7 +70,7 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 - `src/utils/api.ts`
     - Axios 인스턴스 생성
     - 요청 인터셉터에서 API 키를 주입
-    - 키는 `settingsStore`에 저장된 값 (없으면 `VITE_FINNHUB_API_KEY`)
+    - 키는 `src/utils/env.ts`에서 `VITE_FINNHUB_API_KEY`를 읽어 사용
 
 ### 데이터 패칭
 
@@ -85,8 +84,8 @@ https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
 
 - `src/stores/stockStore.ts`
     - 관심 목록, 포지션, 거래 내역을 `zustand persist`로 영속 저장
-- `src/stores/settingsStore.ts`
-    - Finnhub API 키를 `zustand persist`로 저장
+- `src/stores/apiKeyStatusStore.ts`
+    - Finnhub 인증 실패(401/403) 여부 (오류 배너 표시용)
 
 ### 실시간 시세
 
@@ -124,13 +123,13 @@ npm run dev
 ### 실제 데이터로 실행
 
 1. `https://finnhub.io/register`에서 무료 API 키 발급
-2. 아래 두 방법 중 하나로 키 설정
-    - **환경변수**: `.env.example`을 `.env.local`로 복사한 뒤 키 입력 (`.env.local`은 커밋되지 않음)
-        ```bash
-        cp .env.example .env.local
-        ```
-    - **앱 설정 화면**: 키를 입력하고 저장 (브라우저 로컬 저장소에 보관)
-3. 설정 화면에 저장한 키가 환경변수보다 우선합니다.
+2. `.env.example`을 `.env.local`로 복사한 뒤 키 입력 (`.env.local`은 커밋되지 않음)
+    ```bash
+    cp .env.example .env.local
+    # .env.local
+    VITE_FINNHUB_API_KEY=발급받은_키
+    ```
+3. 개발 서버 다시 시작 (`npm run dev`). 키는 서버 시작 시점에 읽힙니다.
 
 > `VITE_` 환경변수는 빌드 결과물에 그대로 포함됩니다. 로컬 실행에는 문제없지만, 빌드해서 공개 배포할 때는 키를 넣지 마세요.
 
@@ -165,10 +164,8 @@ src/
     home/
     notFound/
     portfolio/
-    settings/
     watchlist/
   stores/
-    settingsStore.ts
     stockStore.ts
   styles/
   types/

@@ -13,8 +13,11 @@ const HomePage = lazy(() => import('./pages/home/home'));
 const WatchlistPage = lazy(() => import('./pages/watchlist/watchlist'));
 const PortfolioPage = lazy(() => import('./pages/portfolio/portfolio'));
 const DashboardPage = lazy(() => import('./pages/dashboard/dashboard'));
-const SettingsPage = lazy(() => import('./pages/settings/settings'));
 const NotFoundPage = lazy(() => import('./pages/notFound/notFound'));
+
+// 예전 버전은 설정 화면에서 입력한 API 키를 브라우저에 저장했습니다.
+// 이제 키는 .env.local에서만 읽으므로 남아 있는 키를 지웁니다.
+localStorage.removeItem('stock-pulse-settings');
 
 const queryClient = createQueryClient();
 const router = createBrowserRouter([
@@ -30,7 +33,6 @@ const router = createBrowserRouter([
                     { path: 'watchlist', element: <WatchlistPage /> },
                     { path: 'portfolio', element: <PortfolioPage /> },
                     { path: 'dashboard', element: <DashboardPage /> },
-                    { path: 'settings', element: <SettingsPage /> },
                     { path: '*', element: <NotFoundPage /> },
                 ],
             },
