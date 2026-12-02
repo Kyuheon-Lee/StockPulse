@@ -46,18 +46,12 @@ function NewsSection({
                         <a
                             key={item.id}
                             href={item.url}
-                            className={styles.card}
+                            className={`${styles.card} ${item.image ? '' : styles.textOnly}`}
                             target="_blank"
                             rel="noreferrer"
                         >
-                            {item.image ? (
-                                <img
-                                    src={item.image}
-                                    alt={item.headline}
-                                    loading="lazy"
-                                />
-                            ) : (
-                                <div className={styles.cardImagePlaceholder} />
+                            {item.image && (
+                                <img src={item.image} alt="" loading="lazy" />
                             )}
                             <div className={styles.cardBody}>
                                 <div className={styles.cardMeta}>

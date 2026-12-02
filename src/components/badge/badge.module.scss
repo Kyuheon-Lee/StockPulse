@@ -1,11 +1,11 @@
 @use '../../styles/variables' as *;
 
 .badge {
-    padding: 4px 10px;
+    flex-shrink: 0;
+    padding: 3px 10px;
     border-radius: 999px;
-    border: 1px solid rgba($primary-blue, 0.4);
-    background: rgba($primary-blue, 0.14);
-    color: $blue-light;
+    background: rgba($accent, 0.1);
+    color: $accent;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;

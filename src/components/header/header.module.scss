@@ -1,86 +1,75 @@
 @use '../../styles/variables' as *;
 
 .header {
-    margin-bottom: 32px;
-}
-
-.headerContent {
-    display: flex;
-    flex-direction: column;
-}
-
-.brandRow {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(240px, 320px);
+    grid-template-areas: 'brand nav status search';
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+    gap: 20px;
+    padding: 20px 0;
+    margin-bottom: 28px;
+    border-bottom: 1px solid $line;
 }
 
-.brandRow h1 {
-    margin: 0;
+.status {
+    grid-area: status;
+    justify-self: end;
 }
 
-.logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    object-fit: cover;
-    box-shadow: $shadow-card;
+.brand {
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: $radius-sm;
 }
 
-.searchBarWrapper {
-    width: 100%;
-    margin-bottom: 24px;
-}
+.mark {
+    width: 30px;
+    height: 30px;
 
-.indicesCarousel {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scrollbar-width: none;
+    rect {
+        fill: $accent;
+    }
 
-    &::-webkit-scrollbar {
-        display: none;
+    polyline {
+        fill: none;
+        stroke: $surface;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
     }
 }
 
-.indexCard {
-    min-width: 160px;
-    background: $bg-secondary;
-    padding: 16px;
-    border-radius: $radius-md;
-    text-align: left;
+.wordmark {
+    font-family: $font-display;
+    font-variation-settings: 'wdth' 125;
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: -0.02em;
 }
 
-.label {
-    font-size: 14px;
-    color: $text-secondary;
+.search {
+    grid-area: search;
 }
 
-.value {
-    font-size: 20px;
-    font-weight: 600;
-    display: block;
-    margin: 8px 0;
+@media (max-width: 960px) {
+    .header {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        grid-template-areas:
+            'brand status search'
+            'nav nav nav';
+        row-gap: 14px;
+    }
 }
 
-.change {
-    font-size: 14px;
-}
-
-.up {
-    color: $green-up;
-}
-
-.down {
-    color: $red-down;
-}
-
-@media (min-width: 768px) {
-    .headerTop {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+@media (max-width: 600px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'brand status'
+            'search search'
+            'nav nav';
+        padding-top: 16px;
     }
 }

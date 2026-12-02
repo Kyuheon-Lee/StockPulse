@@ -4,29 +4,28 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid $border-color;
+    flex-shrink: 0;
+    border: 1px solid $line;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    color: $text-secondary;
+    background: $surface;
+    color: $ink-3;
     font-weight: 600;
     cursor: pointer;
     transition:
-        color 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease,
-        transform 0.2s ease;
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background 0.15s ease;
 
     &:hover {
-        color: $text-primary;
-        border-color: rgba($primary-blue, 0.5);
-        transform: translateY(-1px);
+        color: $down;
+        border-color: rgba($down, 0.4);
     }
 }
 
 .active {
-    color: $red-down;
-    border-color: rgba($red-down, 0.6);
-    background: rgba($red-down, 0.14);
+    color: $down;
+    border-color: rgba($down, 0.35);
+    background: rgba($down, 0.07);
 }
 
 .icon {
@@ -36,25 +35,25 @@
 }
 
 .text {
-    letter-spacing: 0.01em;
+    color: $ink;
 }
 
 // 아이콘만 있는 원형 버튼 (관심 카드)
 .sizeIcon {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     padding: 0;
 }
 
 .sizeSm {
     gap: 6px;
-    padding: 6px 10px;
+    padding: 5px 10px;
     font-size: 12px;
 }
 
 .sizeMd {
     gap: 8px;
-    padding: 8px 12px;
+    padding: 8px 14px;
     font-size: 13px;
 
     .icon {

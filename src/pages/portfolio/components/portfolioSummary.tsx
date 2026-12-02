@@ -7,35 +7,41 @@ import type { PortfolioTotals } from '../holdings';
 import styles from './portfolioSummary.module.scss';
 
 function PortfolioSummary({ totals }: { totals: PortfolioTotals }) {
-    const pnlClass = totals.totalPnL >= 0 ? styles.up : styles.down;
+    const toneClass = !totals.hasMarketValue
+        ? ''
+        : totals.totalPnL >= 0
+          ? styles.up
+          : styles.down;
 
     return (
-        <div className={styles.summaryGrid}>
-            <div className={styles.summaryCard}>
-                <span>총 매입금액</span>
-                <strong>{formatCurrency(totals.cost)}</strong>
-            </div>
-            <div className={styles.summaryCard}>
-                <span>현재 평가금액</span>
-                <strong>
-                    {totals.hasMarketValue
-                        ? formatCurrency(totals.marketValue)
-                        : '--'}
-                </strong>
-            </div>
-            <div className={`${styles.summaryCard} ${pnlClass}`}>
+        <div className={styles.summary}>
+            <div className={styles.primary}>
                 <span>총 손익</span>
-                <strong>
+                <strong className={toneClass}>
                     {totals.hasMarketValue
                         ? formatSignedCurrency(totals.totalPnL)
                         : '--'}
                 </strong>
-                <em>
+                <em className={toneClass}>
                     {totals.hasMarketValue
                         ? formatSignedPercent(totals.totalPnLPercent)
                         : '--'}
                 </em>
             </div>
+            <dl className={styles.stats}>
+                <div>
+                    <dt>현재 평가금액</dt>
+                    <dd>
+                        {totals.hasMarketValue
+                            ? formatCurrency(totals.marketValue)
+                            : '--'}
+                    </dd>
+                </div>
+                <div>
+                    <dt>총 매입금액</dt>
+                    <dd>{formatCurrency(totals.cost)}</dd>
+                </div>
+            </dl>
         </div>
     );
 }

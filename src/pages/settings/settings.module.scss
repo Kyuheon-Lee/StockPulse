@@ -4,63 +4,72 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+    max-width: 640px;
 }
 
 .header {
     h2 {
-        margin: 0 0 6px;
-        font-size: 24px;
+        @include page-title;
+        margin-bottom: 6px;
     }
 
     p {
-        margin: 0;
-        color: $text-secondary;
+        color: $ink-2;
     }
 }
 
 .card {
-    background: $bg-secondary;
-    border-radius: $radius-lg;
-    padding: 20px;
-    box-shadow: $shadow-card;
+    @include panel;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 
     h3 {
-        margin: 0;
         font-size: 18px;
+        font-weight: 700;
     }
 
     p {
-        margin: 0;
-        color: $text-secondary;
+        color: $ink-2;
+        font-size: 14px;
     }
 
     a {
-        color: $blue-light;
+        color: $accent;
+        font-weight: 600;
         text-decoration: underline;
+        text-underline-offset: 2px;
     }
 }
 
 .field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 
     span {
+        color: $ink-2;
         font-size: 13px;
-        color: $text-secondary;
+        font-weight: 600;
     }
 
     input {
         flex: 1;
         min-width: 0;
-        border-radius: $radius-md;
-        border: 1px solid $border-color;
-        background: $bg-primary;
-        padding: 10px 12px;
-        color: $text-primary;
+        height: 46px;
+        padding: 0 14px;
+        border: 1px solid $line;
+        border-radius: $radius-sm;
+        background: $surface-sunken;
+        font-size: 15px;
+
+        &:focus {
+            outline: none;
+            border-color: $accent;
+            background: $surface;
+            box-shadow: 0 0 0 3px rgba($accent, 0.16);
+        }
     }
 }
 
@@ -70,35 +79,43 @@
 }
 
 .toggle {
-    border-radius: $radius-md;
-    border: 1px solid $border-color;
-    background: transparent;
-    color: $text-secondary;
-    padding: 0 14px;
+    flex-shrink: 0;
+    padding: 0 16px;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $surface;
+    color: $ink-2;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
 
     &:hover {
-        color: $text-primary;
+        border-color: $ink;
+        color: $ink;
     }
 }
 
 .actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
 
     button {
+        height: 42px;
+        padding: 0 20px;
+        border: 1px solid $ink;
         border-radius: 999px;
-        border: 1px solid rgba($primary-blue, 0.6);
-        background: rgba($primary-blue, 0.2);
-        color: $text-primary;
-        padding: 8px 14px;
-        font-weight: 600;
+        background: $ink;
+        color: $surface;
+        font-weight: 700;
         cursor: pointer;
 
+        &:hover:not(:disabled) {
+            border-color: $accent;
+            background: $accent;
+        }
+
         &:disabled {
-            opacity: 0.6;
+            opacity: 0.55;
             cursor: default;
         }
     }
@@ -106,22 +123,30 @@
 
 // .actions button보다 우선하도록 선택자를 맞춥니다.
 .actions .ghost {
-    background: transparent;
-    border-color: $border-color;
+    border-color: $line;
+    background: $surface;
+    color: $ink;
+
+    &:hover:not(:disabled) {
+        border-color: $down;
+        background: $surface;
+        color: $down;
+    }
 }
 
 .status {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .success {
-    color: $green-up;
+    color: $up;
 }
 
 .warning {
-    color: $blue-light;
+    color: $accent;
 }
 
 .error {
-    color: $red-down;
+    color: $down;
 }

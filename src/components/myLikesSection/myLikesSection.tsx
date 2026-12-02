@@ -46,12 +46,24 @@ function LikeCard({ card }: { card: StockCardQuery }) {
 function MyLikesSection({ stockCards }: MyLikesSectionProps) {
     return (
         <section>
-            <h2 className={styles.sectionTitle}>관심 목록</h2>
-            <div className={styles.likesGrid}>
-                {stockCards.map((card) => (
-                    <LikeCard key={card.symbol} card={card} />
-                ))}
+            <div className={styles.titleRow}>
+                <h2 className={styles.sectionTitle}>관심 목록</h2>
+                {stockCards.length > 0 && (
+                    <span className={styles.count}>{stockCards.length}</span>
+                )}
             </div>
+            {stockCards.length === 0 ? (
+                <div className={styles.empty}>
+                    <strong>아직 관심 종목이 없어요</strong>위 검색창에서 종목을
+                    찾아 하트를 누르면 여기에 모여요.
+                </div>
+            ) : (
+                <div className={styles.likesGrid}>
+                    {stockCards.map((card) => (
+                        <LikeCard key={card.symbol} card={card} />
+                    ))}
+                </div>
+            )}
         </section>
     );
 }

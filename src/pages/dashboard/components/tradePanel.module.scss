@@ -1,13 +1,11 @@
 @use '../../../styles/variables' as *;
 
 .tradeCard {
-    background: $bg-secondary;
+    @include panel;
     padding: 24px;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-card;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
 }
 
 .tradeHeader {
@@ -15,42 +13,39 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-}
 
-.tradeHeader h3 {
-    margin: 0 0 6px;
-    font-size: 18px;
-}
+    h3 {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: 700;
+    }
 
-.tradeHeader p {
-    margin: 0;
-    color: $text-secondary;
-    font-size: 14px;
+    p {
+        color: $ink-2;
+        font-size: 14px;
+    }
 }
 
 .fillButton {
-    border: 1px solid $border-color;
-    background: rgba(255, 255, 255, 0.04);
-    color: $text-secondary;
+    flex-shrink: 0;
     padding: 6px 12px;
+    border: 1px solid $line;
     border-radius: 999px;
-    font-size: 12px;
+    background: $surface;
+    color: $ink-2;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition:
-        color 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease;
-}
 
-.fillButton:hover {
-    color: $text-primary;
-    border-color: rgba($primary-blue, 0.5);
-    background: rgba($primary-blue, 0.12);
+    &:hover {
+        border-color: $ink;
+        color: $ink;
+    }
 }
 
 .tradeForm {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -58,22 +53,36 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 12px;
-    color: $text-secondary;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
+    color: $ink-2;
+    font-size: 13px;
+    font-weight: 600;
 
-.tradeField input {
-    border: 1px solid $border-color;
-    background: $bg-primary;
-    border-radius: 12px;
-    padding: 10px 12px;
-    color: $text-primary;
-    font-size: 14px;
+    input {
+        @include numerals(105, 600);
+        height: 48px;
+        padding: 0 14px;
+        border: 1px solid $line;
+        border-radius: $radius-sm;
+        background: $surface-sunken;
+        color: $ink;
+        font-size: 17px;
+
+        &::placeholder {
+            color: $ink-3;
+            font-weight: 500;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $accent;
+            background: $surface;
+            box-shadow: 0 0 0 3px rgba($accent, 0.16);
+        }
+    }
 }
 
 .tradeActions {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -81,70 +90,76 @@
 
 .buyButton,
 .sellButton {
+    height: 50px;
     border: none;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-weight: 600;
+    border-radius: $radius-sm;
+    color: $surface;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: filter 0.15s ease;
+
+    &:hover {
+        filter: brightness(1.08);
+    }
+
+    &:active {
+        filter: brightness(0.94);
+    }
 }
 
 .buyButton {
-    background: rgba($green-up, 0.16);
-    color: $green-up;
+    background: $up;
 }
 
 .sellButton {
-    background: rgba($red-down, 0.16);
-    color: $red-down;
-}
-
-.buyButton:hover,
-.sellButton:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    background: $down;
 }
 
 .tradeError {
-    background: rgba($red-down, 0.12);
-    border: 1px solid rgba($red-down, 0.4);
-    color: $red-down;
+    grid-column: 1 / -1;
     padding: 10px 12px;
-    border-radius: 12px;
+    border-radius: $radius-sm;
+    background: rgba($down, 0.08);
+    color: $down;
     font-size: 13px;
+    font-weight: 600;
 }
 
 .positionSummary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    border-top: 1px solid $border-color;
-    padding-top: 12px;
-}
+    padding-top: 16px;
+    border-top: 1px solid $line;
 
-.positionSummary span {
-    color: $text-secondary;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
+    span {
+        color: $ink-2;
+        font-size: 12px;
+    }
 
-.positionSummary strong {
-    display: block;
-    margin-top: 4px;
-    font-size: 15px;
+    strong {
+        @include numerals(108, 700);
+        display: block;
+        margin-top: 2px;
+        font-size: 17px;
+    }
 }
 
 .neutral {
-    color: $text-secondary;
+    color: $ink-2;
 }
 
 .up {
-    color: $green-up;
+    color: $up;
 }
 
 .down {
-    color: $red-down;
+    color: $down;
+}
+
+@media (max-width: 600px) {
+    .tradeForm {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

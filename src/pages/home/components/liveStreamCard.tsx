@@ -12,6 +12,14 @@ function LiveStreamCard() {
                     <h3>오선의 미국 증시 라이브</h3>
                     <p>채널이 라이브가 되면 자동 재생됩니다.</p>
                 </div>
+                <a
+                    className={styles.liveStreamButton}
+                    href={FUTURES_NOW_CHANNEL_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    채널 열기
+                </a>
             </div>
             <div className={styles.liveStreamPlayer}>
                 <iframe
@@ -21,16 +29,6 @@ function LiveStreamCard() {
                     allowFullScreen
                     loading="lazy"
                 />
-            </div>
-            <div className={styles.liveStreamActions}>
-                <a
-                    className={styles.liveStreamButton}
-                    href={FUTURES_NOW_CHANNEL_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                >
-                    채널 열기
-                </a>
             </div>
         </section>
     );

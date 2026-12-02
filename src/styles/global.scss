@@ -7,18 +7,48 @@
 }
 
 body {
-    background-color: $bg-primary;
-    color: $text-primary;
-    font-family: $font-family;
+    background-color: $paper;
+    color: $ink;
+    font-family: $font-sans;
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.25;
+    letter-spacing: -0.01em;
 }
 
 input,
 button {
     font-family: inherit;
+    font-size: inherit;
+    color: inherit;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+}
+
+:focus-visible {
+    @include focus-ring;
+}
+
+::selection {
+    background: rgba($accent, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

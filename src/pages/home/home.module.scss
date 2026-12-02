@@ -3,51 +3,36 @@
 .home {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
 }
 
 .hero {
-    background: linear-gradient(
-        135deg,
-        rgba($primary-blue, 0.18),
-        rgba($bg-primary, 0.6)
-    );
-    border: 1px solid $border-color;
-    border-radius: $radius-lg;
-    padding: 24px 28px;
-    box-shadow: $shadow-card;
+    h2 {
+        @include page-title;
+        margin-bottom: 6px;
+    }
+
+    p {
+        color: $ink-2;
+    }
 }
 
-.hero h2 {
-    margin: 0 0 8px;
-    font-size: 28px;
-}
-
-.hero p {
-    margin: 0;
-    color: $text-secondary;
-}
-
-.newsLayout {
+.topRow {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: 20px;
+    align-items: start;
 }
 
 .newsGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 20px;
 }
 
 .companyNews {
-    background: $bg-secondary;
-    border-radius: $radius-lg;
-    padding: 20px;
-    box-shadow: $shadow-card;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    @include panel;
+    padding: 22px;
 }
 
 .companyNewsHeader {
@@ -55,41 +40,33 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-}
+    margin-bottom: 8px;
 
-.companyNewsHeader h3 {
-    margin: 0 0 6px;
-    font-size: 18px;
-}
+    h3 {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: 700;
+    }
 
-.companyNewsHeader p {
-    margin: 0;
-    color: $text-secondary;
-    font-size: 13px;
+    p {
+        color: $ink-2;
+        font-size: 13px;
+    }
 }
 
 .companyNewsList {
     display: flex;
     flex-direction: column;
-    gap: 10px;
 }
 
 .companyNewsItem {
-    border: 1px solid $border-color;
-    border-radius: $radius-md;
-    padding: 10px 12px;
-    text-decoration: none;
-    color: inherit;
-    background: rgba(255, 255, 255, 0.02);
-    transition:
-        border-color 0.2s ease,
-        background 0.2s ease,
-        transform 0.2s ease;
+    display: block;
+    padding: 14px 0;
+    border-top: 1px solid $line;
 
-    &:hover {
-        border-color: rgba($primary-blue, 0.5);
-        background: rgba(255, 255, 255, 0.05);
-        transform: translateY(-1px);
+    &:hover .companyNewsHeadline {
+        text-decoration: underline;
+        text-underline-offset: 2px;
     }
 }
 
@@ -97,39 +74,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: $text-muted;
+    margin-bottom: 4px;
+    color: $ink-3;
     font-size: 12px;
-    margin-bottom: 6px;
 }
 
 .companyNewsSymbol {
-    padding: 2px 6px;
-    border-radius: 999px;
-    border: 1px solid $border-color;
-    background: rgba(255, 255, 255, 0.04);
-    color: $text-secondary;
-    font-weight: 600;
+    @include numerals(112, 700);
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: $ink;
+    color: $surface;
+    font-size: 11px;
 }
 
 .companyNewsHeadline {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.4;
-    color: $text-primary;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
 }
 
-@media (max-width: 1200px) {
-    .newsLayout {
-        grid-template-columns: 1fr;
-    }
-
+@media (max-width: 1000px) {
+    .topRow,
     .newsGrid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .hero {
-        padding: 20px;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

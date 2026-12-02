@@ -1,40 +1,42 @@
 @use '../../styles/variables' as *;
 
 .container {
-    margin-top: 40px;
-    padding: 32px 24px;
-    background: $bg-secondary;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-card;
-    text-align: center;
-    color: $text-secondary;
+    padding: 64px 0;
+    max-width: 520px;
 
     h2 {
-        margin: 0 0 8px;
-        color: $text-primary;
+        margin-bottom: 8px;
+        font-family: $font-display;
+        font-variation-settings: 'wdth' 112;
+        font-size: 32px;
+        font-weight: 800;
     }
 
     p {
-        margin: 0 0 20px;
+        margin-bottom: 24px;
+        color: $ink-2;
     }
 }
 
 .actions {
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .button {
-    padding: 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid $line;
     border-radius: 999px;
-    border: 1px solid rgba($primary-blue, 0.5);
-    background: rgba($primary-blue, 0.16);
-    color: $blue-light;
+    background: $surface;
     font-weight: 600;
     cursor: pointer;
 
-    &:hover {
-        background: rgba($primary-blue, 0.24);
+    &:last-child {
+        border-color: $ink;
+        background: $ink;
+        color: $surface;
     }
 }

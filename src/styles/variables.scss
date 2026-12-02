@@ -1,28 +1,62 @@
-$primary-blue: #0066ff;
-$blue-light: #3388ff;
-$blue-dark: #0044cc;
+// ── Color ────────────────────────────────────────────
+$paper: #f2f3f7; // 페이지 배경
+$surface: #ffffff; // 패널
+$surface-sunken: #f7f7fa; // 입력창, 눌린 영역
+$ink: #15132b; // 본문 텍스트, 티커 테이프 배경
+$ink-2: #5e5b73; // 보조 텍스트
+$ink-3: #9a98ab; // 비활성/플레이스홀더
+$line: #e4e3ec; // 구분선
+$accent: #5b2eff; // 활성 상태, 주요 버튼, 포커스
+$up: #07884e; // 상승 (흰 배경에서 4.5:1 이상)
+$down: #d42a33; // 하락
 
-$green-up: #00c853; // 상승
-$red-down: #ff3b30; // 하락
+// 티커 테이프(어두운 배경)용 등락 색
+$up-on-ink: #3ddc97;
+$down-on-ink: #ff6b72;
 
-$bg-primary: #0d1117; // 깊은 다크 배경
-$bg-secondary: #161b22; // 카드 배경
-$bg-header: #010409;
-
-$text-primary: #f0f6fc; // 메인 텍스트
-$text-secondary: #8b949e; // 보조 텍스트
-$text-muted: #484f58;
-
-$border-color: #30363d;
-
-$radius-sm: 8px;
+// ── Shape ────────────────────────────────────────────
+$radius-sm: 10px;
 $radius-md: 16px;
-$radius-lg: 24px;
+$radius-lg: 22px;
+$shadow-pop: 0 16px 40px rgba($ink, 0.14); // 떠 있는 요소(드롭다운)에만 사용
 
-$font-family:
-    'Pretendard',
+// ── Type ─────────────────────────────────────────────
+$font-sans:
+    'Wanted Sans Variable',
+    'Wanted Sans',
     -apple-system,
     BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
     sans-serif;
+// Archivo에는 한글이 없어 한글은 Wanted Sans로 대체됩니다.
+$font-display: 'Archivo', $font-sans;
 
-$shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+// 가격/수치: 폭이 넓은 Archivo + 고정폭 숫자
+@mixin numerals($width: 112, $weight: 700) {
+    font-family: $font-display;
+    font-variation-settings: 'wdth' $width;
+    font-weight: $weight;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+@mixin focus-ring {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+}
+
+// 페이지 제목 (홈/관심/나의 주식/설정 공통)
+@mixin page-title {
+    font-family: $font-display;
+    font-variation-settings: 'wdth' 112;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 36px);
+    letter-spacing: -0.02em;
+}
+
+// 흰 패널
+@mixin panel {
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background: $surface;
+}

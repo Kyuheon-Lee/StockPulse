@@ -60,18 +60,21 @@ function HoldingsTable({ rows }: { rows: HoldingRow[] }) {
                                 {row.symbol}
                             </Link>
                         </strong>
-                        <span role="cell">{formatNumber(row.quantity, 0)}</span>
-                        <span role="cell">
+                        <span role="cell" data-label="보유 수량">
+                            {formatNumber(row.quantity, 0)}
+                        </span>
+                        <span role="cell" data-label="평균 단가">
                             {formatCurrency(row.averagePrice)}
                         </span>
-                        <span role="cell">
+                        <span role="cell" data-label="현재가">
                             {formatCurrency(row.currentPrice)}
                         </span>
-                        <span role="cell">
+                        <span role="cell" data-label="평가금액">
                             {formatCurrency(row.marketValue)}
                         </span>
                         <span
                             role="cell"
+                            data-label="손익"
                             className={`${styles.pnlValue} ${pnlClass}`}
                         >
                             {formatSignedCurrency(row.totalPnL)}

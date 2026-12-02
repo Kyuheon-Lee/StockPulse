@@ -1,47 +1,70 @@
 @use '../../../styles/variables' as *;
 
-.summaryGrid {
+.summary {
+    @include panel;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+    padding: 28px;
 }
 
-.summaryCard {
-    background: $bg-secondary;
-    border-radius: $radius-lg;
-    padding: 18px 20px;
-    box-shadow: $shadow-card;
+.primary {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+
+    span {
+        color: $ink-2;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    strong {
+        @include numerals(125, 800);
+        font-size: clamp(40px, 7vw, 64px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+
+    em {
+        @include numerals(108, 700);
+        font-style: normal;
+        font-size: 17px;
+    }
 }
 
-.summaryCard span {
-    color: $text-secondary;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
+.stats {
+    display: flex;
+    gap: 32px;
 
-.summaryCard strong {
-    font-size: 22px;
-}
+    dt {
+        color: $ink-2;
+        font-size: 13px;
+    }
 
-.summaryCard em {
-    font-style: normal;
-    font-size: 13px;
-    color: $text-secondary;
+    dd {
+        @include numerals(110, 700);
+        margin-top: 2px;
+        font-size: 20px;
+    }
 }
 
 .up {
-    color: $green-up;
+    color: $up;
 }
 
 .down {
-    color: $red-down;
+    color: $down;
 }
 
-.up em,
-.down em {
-    color: inherit;
+@media (max-width: 760px) {
+    .summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        padding-top: 18px;
+        border-top: 1px solid $line;
+    }
 }

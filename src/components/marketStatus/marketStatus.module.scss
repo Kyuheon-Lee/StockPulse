@@ -1,0 +1,45 @@
+@use '../../styles/variables' as *;
+
+.statusPill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 9px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $surface;
+    color: $ink-2;
+    font-size: 13px;
+    font-weight: 600;
+
+    &::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: $ink-3;
+    }
+}
+
+.statusClosed::before {
+    background: $ink-3;
+}
+
+.statusPreMarket {
+    color: $accent;
+
+    &::before {
+        background: $accent;
+    }
+}
+
+.statusOpen {
+    color: $up;
+
+    &::before {
+        background: $up;
+        box-shadow: 0 0 0 3px rgba($up, 0.18);
+    }
+}

@@ -1,47 +1,50 @@
 @use '../../../styles/variables' as *;
 
 .card {
-    background: $bg-secondary;
-    border-radius: $radius-lg;
+    @include panel;
     padding: 24px;
-    box-shadow: $shadow-card;
-}
 
-.card h3 {
-    margin: 0 0 16px;
-    font-size: 18px;
+    h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+        font-weight: 700;
+    }
 }
 
 .detailsGrid {
-    display: grid;
-    gap: 14px;
-}
-
-.detailItem {
     display: flex;
     flex-direction: column;
-    gap: 4px;
 }
 
-.detailItem span {
-    color: $text-secondary;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
+// 라벨은 왼쪽, 값은 오른쪽에 두는 한 줄짜리 정의 목록
+.detailItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 11px 0;
+    border-top: 1px solid $line;
 
-.detailItem strong,
-.detailItem a {
-    color: $text-primary;
-    font-size: 15px;
-    font-weight: 600;
-    word-break: break-word;
-}
+    span {
+        flex-shrink: 0;
+        color: $ink-2;
+        font-size: 13px;
+    }
 
-.detailItem a {
-    text-decoration: none;
-}
+    strong,
+    a {
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: right;
+        word-break: break-word;
+    }
 
-.detailItem a:hover {
-    color: $blue-light;
+    a {
+        color: $accent;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }

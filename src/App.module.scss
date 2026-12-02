@@ -1,10 +1,9 @@
 @use './styles/variables' as *;
 
 .app {
-    min-height: 100vh;
-    padding: 16px;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px 64px;
 }
 
 .mainContent {
@@ -12,8 +11,13 @@
 }
 
 .pageLoading {
-    padding: 40px 0;
-    text-align: center;
-    color: $text-secondary;
+    padding: 48px 0;
+    color: $ink-2;
     font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 0 16px 48px;
+    }
 }

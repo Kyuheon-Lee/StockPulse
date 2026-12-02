@@ -15,31 +15,16 @@ function HomePage() {
 
     return (
         <section className={styles.home}>
-            <LiveStreamCard />
             <div className={styles.hero}>
-                <h2>시장 뉴스</h2>
-                <p>핀허브에서 가져온 주요 뉴스와 인수합병 업데이트입니다.</p>
+                <h2>오늘의 시장</h2>
+                <p>
+                    주요 뉴스와 인수합병 소식, 관심 종목 헤드라인을 한곳에서
+                    확인하세요.
+                </p>
             </div>
 
-            <div className={styles.newsLayout}>
-                <div className={styles.newsGrid}>
-                    <NewsSection
-                        title="종합"
-                        description="시장 전반의 헤드라인과 매크로 업데이트."
-                        items={generalNews.data}
-                        isLoading={generalNews.isLoading}
-                        isError={generalNews.isError}
-                        isFetching={generalNews.isFetching}
-                    />
-                    <NewsSection
-                        title="인수합병 동향"
-                        description="인수합병 헤드라인과 거래 소식."
-                        items={mergerNews.data}
-                        isLoading={mergerNews.isLoading}
-                        isError={mergerNews.isError}
-                        isFetching={mergerNews.isFetching}
-                    />
-                </div>
+            <div className={styles.topRow}>
+                <LiveStreamCard />
                 <aside className={styles.companyNews}>
                     <div className={styles.companyNewsHeader}>
                         <div>
@@ -85,6 +70,25 @@ function HomePage() {
                         </div>
                     </AsyncState>
                 </aside>
+            </div>
+
+            <div className={styles.newsGrid}>
+                <NewsSection
+                    title="종합"
+                    description="시장 전반의 헤드라인과 매크로 업데이트."
+                    items={generalNews.data}
+                    isLoading={generalNews.isLoading}
+                    isError={generalNews.isError}
+                    isFetching={generalNews.isFetching}
+                />
+                <NewsSection
+                    title="인수합병 동향"
+                    description="인수합병 헤드라인과 거래 소식."
+                    items={mergerNews.data}
+                    isLoading={mergerNews.isLoading}
+                    isError={mergerNews.isError}
+                    isFetching={mergerNews.isFetching}
+                />
             </div>
         </section>
     );

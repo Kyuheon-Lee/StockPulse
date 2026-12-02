@@ -1,0 +1,90 @@
+@use '../../styles/variables' as *;
+
+.tape {
+    height: 40px;
+    background: $ink;
+    color: $surface;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: scroll 60s linear infinite;
+
+    // 마우스를 올리거나 키보드로 항목에 들어오면 멈춰서 읽고 누를 수 있게 합니다.
+    .tape:hover &,
+    .tape:focus-within & {
+        animation-play-state: paused;
+    }
+}
+
+.group {
+    display: flex;
+}
+
+.item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 22px;
+    border-right: 1px solid rgba($surface, 0.12);
+    white-space: nowrap;
+
+    &:hover .symbol {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline-offset: -3px;
+        outline-color: $surface;
+    }
+}
+
+.symbol {
+    @include numerals(100, 700);
+}
+
+.price {
+    @include numerals(100, 500);
+    color: rgba($surface, 0.72);
+}
+
+.up,
+.down {
+    @include numerals(100, 600);
+}
+
+.up {
+    color: $up-on-ink;
+}
+
+.down {
+    color: $down-on-ink;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+// 움직임을 줄이도록 설정한 사용자는 직접 가로 스크롤합니다.
+@media (prefers-reduced-motion: reduce) {
+    .tape {
+        overflow-x: auto;
+    }
+
+    .track {
+        animation: none;
+    }
+
+    .group[aria-hidden='true'] {
+        display: none;
+    }
+}

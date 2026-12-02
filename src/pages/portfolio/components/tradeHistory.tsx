@@ -24,7 +24,13 @@ function TradeHistory({ trades }: { trades: Trade[] }) {
                         <div key={trade.id} className={styles.historyItem}>
                             <div>
                                 <strong>{trade.symbol}</strong>
-                                <span>
+                                <span
+                                    className={
+                                        trade.side === 'buy'
+                                            ? styles.sideBuy
+                                            : styles.sideSell
+                                    }
+                                >
                                     {trade.side === 'buy' ? '매수' : '매도'}
                                 </span>
                             </div>

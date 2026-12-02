@@ -1,32 +1,72 @@
 @use '../../styles/variables' as *;
 
 .card {
-    background: $bg-secondary;
-    border-radius: $radius-md;
-    box-shadow: $shadow-card;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
 }
 
+// 대시보드: 카드 박스 없이 가격 자체를 페이지의 주인공으로 둡니다.
 .dashboard {
-    padding: 28px;
-    text-align: left;
+    gap: 6px;
+    padding: 8px 0 28px;
+
+    .ticker {
+        @include numerals(125, 800);
+        font-size: 20px;
+    }
+
+    .price {
+        @include numerals(125, 800);
+        margin-top: 10px;
+        font-size: clamp(48px, 8vw, 84px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+
+    .change {
+        margin-top: 10px;
+        font-size: 16px;
+    }
 }
 
+// 관심 목록 타일
 .compact {
-    padding: 20px;
-    text-align: center;
+    gap: 4px;
+    padding: 18px;
+    border: 1px solid $line;
+    border-radius: $radius-md;
+    background: $surface;
+
+    .ticker {
+        @include numerals(118, 800);
+        font-size: 18px;
+    }
+
+    .price {
+        @include numerals(112, 700);
+        margin: 14px 0 6px;
+        font-size: 26px;
+        line-height: 1.1;
+    }
+
+    .change {
+        font-size: 13px;
+    }
 }
 
 .clickable {
     cursor: pointer;
-}
+    transition: border-color 0.15s ease;
 
-.clickable:focus-visible {
-    outline: 2px solid rgba($primary-blue, 0.6);
-    outline-offset: 2px;
+    &:hover {
+        border-color: $ink;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
 }
 
 .likeSlot {
@@ -34,91 +74,69 @@
 }
 
 .dashboard .likeSlot {
-    top: 18px;
-    right: 18px;
+    top: 8px;
+    right: 0;
 }
 
 .compact .likeSlot {
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
 }
 
 .logo {
     display: block;
     object-fit: contain;
-    background: $bg-primary;
-    border: 1px solid $border-color;
+    border: 1px solid $line;
+    background: $surface;
 }
 
 .dashboard .logo {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: $radius-md;
     padding: 8px;
 }
 
 .compact .logo {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    padding: 6px;
-    margin: 0 auto 10px;
-}
-
-.ticker {
-    font-weight: 700;
-}
-
-.dashboard .ticker {
-    font-size: 22px;
-}
-
-.compact .ticker {
-    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 8px;
+    border-radius: $radius-sm;
+    padding: 5px;
 }
 
 .companyName {
-    color: $text-secondary;
-    font-size: 16px;
-}
-
-.price {
-    font-weight: 700;
-}
-
-.dashboard .price {
-    font-size: 36px;
-    margin-top: 8px;
-}
-
-.compact .price {
-    font-size: 22px;
-    margin: 12px 0;
+    color: $ink-2;
+    font-size: 15px;
 }
 
 .change {
-    font-size: 14px;
-}
-
-.dashboard .change {
-    font-size: 16px;
+    @include numerals(105, 600);
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: $surface-sunken;
+    color: $ink-2;
 }
 
 .up {
-    color: $green-up;
+    background: rgba($up, 0.1);
+    color: $up;
 }
 
 .down {
-    color: $red-down;
+    background: rgba($down, 0.09);
+    color: $down;
 }
 
 .liveRow {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: $text-secondary;
-    font-size: 14px;
-    margin-top: 8px;
+    margin-top: 14px;
+    color: $ink-2;
+    font-size: 13px;
 }
 
 .liveLabel {
@@ -129,27 +147,20 @@
 .liveDotActive {
     width: 8px;
     height: 8px;
-    border-radius: 999px;
-    background: $text-muted;
+    border-radius: 50%;
+    background: $ink-3;
 }
 
 .liveDotActive {
-    background: $primary-blue;
-    box-shadow: 0 0 12px rgba($primary-blue, 0.7);
-    animation: pulse 1.6s ease-in-out infinite;
+    background: $up;
+    animation: pulse 1.6s ease-out infinite;
 }
 
 @keyframes pulse {
     0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    50% {
-        transform: scale(1.4);
-        opacity: 1;
+        box-shadow: 0 0 0 0 rgba($up, 0.45);
     }
     100% {
-        transform: scale(1);
-        opacity: 0.6;
+        box-shadow: 0 0 0 8px rgba($up, 0);
     }
 }
