@@ -2,7 +2,8 @@
 
 미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, **API 키가 없어도 샘플 데이터로 모든 기능을 체험할 수 있는 데모 모드**로 바로 실행됩니다. 실제 시세는 `.env.local`에 본인의 Finnhub 키를 넣으면 조회됩니다.
 
-<img width="1192" height="867" alt="Screenshot 2026-01-11 at 6 31 56 PM" src="https://github.com/user-attachments/assets/3a64ad32-2e52-48ca-b00a-00ab64401a58" />
+![StockPulse 대시보드](docs/screenshots/dashboard.png)
+
 ## 주요 기능
 
 - 시장 뉴스
@@ -25,14 +26,19 @@
     - `.env.local`의 `VITE_FINNHUB_API_KEY`로 설정 (키가 없으면 데모 모드)
     - 키가 거부되면(401/403) 상단에 오류 배너 표시
 
-## 주식 매수 & 나의 주식 예시
-https://github.com/user-attachments/assets/b11fa09d-9bc7-47c0-8014-aedda3fe2854
-## 주식 검색
-https://github.com/user-attachments/assets/a520e7a7-a3a9-4360-aca7-a22e34c52c9c
-## 뉴스 보기
-https://github.com/user-attachments/assets/d7199247-ad13-48eb-8134-e039ea36082e
+## 화면
 
+> 모든 스크린샷은 API 키 없이 실행한 데모 모드 화면입니다.
 
+| 홈 | 관심 목록 |
+| --- | --- |
+| ![홈: 라이브 방송, 관심 기업 뉴스, 시장 뉴스](docs/screenshots/home.png) | ![관심 목록: 종목 타일](docs/screenshots/watchlist.png) |
+| **나의 주식** | **검색 자동완성** |
+| ![나의 주식: 총 손익, 보유 종목, 최근 거래](docs/screenshots/portfolio.png) | ![검색: 입력 중 자동완성과 키보드 탐색](docs/screenshots/search.png) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-portfolio.png" alt="모바일 화면: 나의 주식" width="300" />
+</p>
 
 ## 화면/플로우
 
