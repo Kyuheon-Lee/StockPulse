@@ -7,6 +7,21 @@ export type TradeTick = {
     time: number;
 };
 
+type RealtimeState = {
+    symbol: string;
+    ticks: TradeTick[];
+};
+
+export type RealtimeTrade = {
+    /** 가장 최근 체결 (아직 없으면 null) */
+    trade: TradeTick | null;
+    /** 구독을 시작한 뒤 받은 체결 (차트용, 최대 MAX_TICKS개) */
+    history: TradeTick[];
+};
+
+const MAX_TICKS = 300;
+const EMPTY_HISTORY: TradeTick[] = [];
+
 /**
  * 종목의 실시간 체결가를 구독합니다.
  * - 키가 있으면 Finnhub WebSocket을 사용합니다.
@@ -17,21 +32,30 @@ export const useRealtimeTrade = (
     symbol: string,
     token: string,
     demoBasePrice?: number,
-): TradeTick | null => {
-    const [trade, setTrade] = useState<TradeTick | null>(null);
+): RealtimeTrade => {
+    const [state, setState] = useState<RealtimeState | null>(null);
 
     useEffect(() => {
         if (!symbol) {
             return;
         }
 
+        // 종목이 바뀌면 이전 종목의 체결은 버리고 새로 쌓습니다.
+        const pushTick = (price: number, time: number) =>
+            setState((prev) => {
+                const tick = { symbol, price, time };
+                const ticks =
+                    prev?.symbol === symbol
+                        ? [...prev.ticks, tick].slice(-MAX_TICKS)
+                        : [tick];
+                return { symbol, ticks };
+            });
+
         if (!token) {
             if (demoBasePrice === undefined) {
                 return;
             }
-            return subscribeDemoTrades(demoBasePrice, (price, time) =>
-                setTrade({ symbol, price, time }),
-            );
+            return subscribeDemoTrades(demoBasePrice, pushTick);
         }
 
         const ws = new WebSocket(
@@ -49,7 +73,7 @@ export const useRealtimeTrade = (
                     return;
                 }
                 const latest = payload.data[payload.data.length - 1];
-                setTrade({ symbol, price: latest.p, time: latest.t });
+                pushTick(latest.p, latest.t);
             } catch {
                 // 잘못된 메시지는 무시합니다.
             }
@@ -68,5 +92,6 @@ export const useRealtimeTrade = (
         };
     }, [symbol, token, demoBasePrice]);
 
-    return trade?.symbol === symbol ? trade : null;
+    const history = state?.symbol === symbol ? state.ticks : EMPTY_HISTORY;
+    return { trade: history.at(-1) ?? null, history };
 };

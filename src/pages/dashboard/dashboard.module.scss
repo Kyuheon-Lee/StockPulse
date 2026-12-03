@@ -13,6 +13,24 @@
     min-width: 0;
 }
 
+.quoteStats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+
+    dt {
+        color: $ink-2;
+        font-size: 12px;
+    }
+
+    dd {
+        @include numerals(108, 700);
+        margin-top: 2px;
+        font-size: 16px;
+    }
+}
+
 .emptyState {
     padding: 64px 0;
     max-width: 520px;
@@ -30,5 +48,11 @@
 @media (max-width: 900px) {
     .dashboard {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .quoteStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

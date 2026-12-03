@@ -17,6 +17,12 @@ import {
     findDemoCompany,
     hashSymbol,
 } from './demoData';
+import {
+    getEasternClock,
+    PRE_MARKET_OPEN_MINUTE,
+    SESSION_CLOSE_MINUTE,
+    SESSION_OPEN_MINUTE,
+} from '../utils/marketTime';
 
 const RESPONSE_DELAY_MS = 150;
 const NEWS_LINK = 'https://finnhub.io/';
@@ -45,19 +51,15 @@ export const searchDemoSymbols = (query: string): SymbolData => {
 
 /** 미국 동부 시간 기준으로 정규장/프리마켓/휴장 여부를 계산합니다. (공휴일은 고려하지 않음) */
 export const getDemoMarketStatus = (now: Date): MarketStatusData => {
-    const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-    }).formatToParts(now);
-    const get = (type: string) =>
-        parts.find((part) => part.type === type)?.value ?? '';
-    const minutes = Number(get('hour')) * 60 + Number(get('minute'));
-    const isWeekday = !['Sat', 'Sun'].includes(get('weekday'));
-    const isOpen = isWeekday && minutes >= 9 * 60 + 30 && minutes < 16 * 60;
-    const isPreMarket = isWeekday && minutes >= 4 * 60 && minutes < 9 * 60 + 30;
+    const { minutes, isWeekday } = getEasternClock(now);
+    const isOpen =
+        isWeekday &&
+        minutes >= SESSION_OPEN_MINUTE &&
+        minutes < SESSION_CLOSE_MINUTE;
+    const isPreMarket =
+        isWeekday &&
+        minutes >= PRE_MARKET_OPEN_MINUTE &&
+        minutes < SESSION_OPEN_MINUTE;
 
     return {
         exchange: 'US',
