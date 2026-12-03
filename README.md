@@ -1,5 +1,7 @@
 # StockPulse
 
+[![CI](https://github.com/Kyuheon-Lee/StockPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/Kyuheon-Lee/StockPulse/actions/workflows/ci.yml)
+
 미국 주식 데이터를 기반으로 관심 종목, 포트폴리오, 대시보드를 한 곳에서 확인하는 투자 시뮬레이션 UI입니다. Finnhub API를 사용하며, **API 키가 없어도 샘플 데이터로 모든 기능을 체험할 수 있는 데모 모드**로 바로 실행됩니다. 실제 시세는 `.env.local`에 본인의 Finnhub 키를 넣으면 조회됩니다.
 
 ![StockPulse 대시보드](docs/screenshots/dashboard.png)
@@ -140,6 +142,8 @@ npm run dev
 > `VITE_` 환경변수는 빌드 결과물에 그대로 포함됩니다. 로컬 실행에는 문제없지만, 빌드해서 공개 배포할 때는 키를 넣지 마세요.
 
 ## 품질 관리
+
+`main` 브랜치에 push하거나 PR을 열면 GitHub Actions가 아래 검사를 모두 실행합니다. (`.github/workflows/ci.yml`)
 
 ```bash
 npm run lint          # ESLint
